@@ -19,8 +19,8 @@ button{cursor:pointer;font-weight:700;touch-action:manipulation}.primary{backgro
 .scorebuttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}.scorebuttons button{font-size:14px;padding:10px}.center{text-align:center}.roundBadge{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:99px;padding:7px 13px;font-weight:800;font-size:13px}
 .bigscore{font-size:clamp(38px,10vw,64px);font-weight:900;color:var(--gold);line-height:1.1;margin:8px 0}.teamline{display:flex;justify-content:space-between;gap:12px;padding:12px;border-bottom:1px solid #47705d}.teamline:last-child{border:0}.winner{color:var(--gold);font-weight:850}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
 @media(max-width:420px){main{padding:10px}.panel{padding:14px}.row{grid-template-columns:1fr}.team{padding:10px}}
-</style></head>
-<body><section id="displayView" style="display:none;min-height:100vh;padding:7vh 6vw;background:radial-gradient(ellipse at top,#245344,#102b24 65%);color:#fff8e9"><h1 style="text-align:center;color:#f2c66d;font-size:clamp(28px,5vw,54px)">🎄 Family Christmas Quiz 🎄</h1><div id="displaySubtitle" style="text-align:center;color:#c9d8cf;font-size:clamp(16px,2.4vw,25px);margin:5vh 0">Verbinde mit dem Quiz …</div><div id="displayScores" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3vw;max-width:1100px;margin:auto"></div></section><main>
+#displayView{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#28765a,#123b30 52%,#081d19)!important;padding:4vh 5vw!important}#displayView:before{content:"✦ ✧ ❄ ✦ ❄ ✧ ✦";display:block;text-align:center;color:#f2c66d66;font-size:clamp(24px,5vw,58px);letter-spacing:.3em}#displayView h1{text-shadow:0 4px 18px #0008;letter-spacing:.04em}#displaySubtitle{text-transform:uppercase;letter-spacing:.16em;font-weight:850}#displayScores .display-team{background:linear-gradient(145deg,#285a47,#102b24)!important;border:2px solid #d5ad5d!important;box-shadow:0 16px 35px #0006}#displayTimerWrap{max-width:1450px;margin:0 auto 2vh;height:clamp(18px,2.4vw,30px);border:2px solid #f2c66d;border-radius:99px;background:#061b16;overflow:hidden;box-shadow:0 0 22px #f2c66d44}#displayTimerBar{height:100%;width:100%;background:linear-gradient(90deg,#ffcf63,#fff0b0);border-radius:99px;transition:width .18s linear}#displayTimerText{text-align:center;color:#f2c66d;font-weight:900;font-size:clamp(18px,2.6vw,30px);margin-bottom:1vh}#displayQuestionCard{max-width:1500px;margin:0 auto;padding:clamp(24px,5vw,70px);border:2px solid #d8b76c;border-radius:34px;background:linear-gradient(145deg,#285a47ee,#102b24f5);box-shadow:0 22px 55px #0008;text-align:center}#displayQuestionText{font-size:clamp(38px,7.5vw,104px);line-height:1.16;font-weight:950;color:#fff8e9;text-wrap:balance}#displayQuestionCategory{font-size:clamp(16px,2.5vw,30px);letter-spacing:.2em;color:#f2c66d;font-weight:900;margin-bottom:3vh}#enableTickSound{display:block;width:auto;margin:2vh auto;background:#193b31;border:1px solid #d5ad5d;color:#fff8e9;padding:8px 18px}@media(max-width:600px){#displayView{padding:3vh 4vw!important}#displayScores{gap:12px!important}#displayQuestionCard{padding:28px 18px;border-radius:22px}}\n</style></head>
+<body><section id="displayView" style="display:none;min-height:100vh;padding:7vh 6vw;background:radial-gradient(ellipse at top,#245344,#102b24 65%);color:#fff8e9"><h1 style="text-align:center;color:#f2c66d;font-size:clamp(28px,5vw,54px)">🎄 Family Christmas Quiz 🎄</h1><div id="displaySubtitle" style="text-align:center;color:#c9d8cf;font-size:clamp(16px,2.4vw,25px);margin:5vh 0">Verbinde mit dem Quiz …</div><div id="displayTimerText" style="display:none">20</div><div id="displayTimerWrap" style="display:none"><div id="displayTimerBar"></div></div><div id="displayScores" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3vw;max-width:1100px;margin:auto"></div></section><main>
 <header class="top"><div class="tree">🎄 ✨ 🎄</div><h1>Christmas Family Quiz</h1><p>Die große Familien-Quizshow · The family game show</p></header>
 
 <section id="setupView" class="panel">
@@ -45,7 +45,7 @@ button{cursor:pointer;font-weight:700;touch-action:manipulation}.primary{backgro
   <div style="margin-top:15px"><span class="roundBadge" id="category">KATEGORIE</span></div>
   <div class="question" id="question"></div>
   <div id="answer" class="answer hidden"></div>
-  <div class="actions"><button id="reveal" class="gold">Antwort zeigen</button><button id="next" class="primary">Nächste Frage →</button></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0"><button id="startTimer" class="gold">⏱ 20-Sekunden-Timer starten</button><button id="resetTimer">Timer zurücksetzen</button></div><div class="actions"><button id="reveal" class="gold">Antwort zeigen</button><button id="next" class="primary">Nächste Frage →</button></div>
   <p id="gameStatus" class="small" aria-live="polite">Antwort aufdecken und dann den Punkt vergeben – bei Quatschfragen zählt die überzeugendste Antwort.</p>
   <audio id="quizAudio" src="https://megazepp.github.io/christmas-family-quiz/The%20Questioning%20Pulse_Mastered_Universal_6af676f6-d4e0-4312-8b17-a92d942d927d.wav" preload="auto" loop></audio><button id="playMusic" type="button" class="gold" style="margin-top:10px">▶ Musik abspielen</button><button id="musicToggle" type="button" style="margin-top:8px">♫ Quizmusik: An</button>
  </div>
@@ -2069,7 +2069,7 @@ const FIREBASE_CONFIG={apiKey:"AIzaSyB9U8kJVgkCLiXR4jOxRy9IZullZd1mO0M",authDoma
 const DISPLAY_MODE=new URLSearchParams(location.search).get("display")==="1";
 const QUESTION_MODE=new URLSearchParams(location.search).get("question")==="1";
 const ANY_DISPLAY_MODE=DISPLAY_MODE||QUESTION_MODE;
-let liveRef=null,liveReady=Promise.resolve(false);
+let liveRef=null,liveReady=Promise.resolve(false),displayTimerInterval=null,lastTickSecond=-1,tickAudioContext=null;
 try{
  if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
  const auth=firebase.auth(),db=firebase.database();
@@ -2099,7 +2099,7 @@ function publishLive(phase){
  liveReady.then(ok=>{if(ok){const q=phase==="game"&&roundQuestions.length?Q[roundQuestions[qIndex]]:null;liveRef.set({phase,teamNames,teamCount,totals,roundPoints,activeA,activeB,matchIndex,matchLabel:teamName(activeA)+" gegen "+teamName(activeB),questionNumber:q?qIndex+1:null,questionCategory:q?q[0]:null,questionText:q?q[1]:null,language,updatedAt:Date.now()}).catch(console.error)}});
 }
 document.getElementById("questionPoolCount").textContent=Q.length;
-let musicEnabled=true;
+let musicEnabled=true;window.quizTimerEndAt=null;let hostTimerInterval=null;
 const quizAudio=$("quizAudio");
 quizAudio.volume=0.35;
 function startMusic(){if(!musicEnabled)return;quizAudio.play().then(()=>{$("playMusic").textContent="Ⅱ Musik pausieren"}).catch(e=>{console.warn("Quizmusik konnte nicht gestartet werden",e);$("gameStatus").textContent="Bitte auf „Musik abspielen“ tippen."})}
