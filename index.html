@@ -20,7 +20,7 @@ button{cursor:pointer;font-weight:700;touch-action:manipulation}.primary{backgro
 .bigscore{font-size:clamp(38px,10vw,64px);font-weight:900;color:var(--gold);line-height:1.1;margin:8px 0}.teamline{display:flex;justify-content:space-between;gap:12px;padding:12px;border-bottom:1px solid #47705d}.teamline:last-child{border:0}.winner{color:var(--gold);font-weight:850}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
 @media(max-width:420px){main{padding:10px}.panel{padding:14px}.row{grid-template-columns:1fr}.team{padding:10px}}
 </style></head>
-<body><main>
+<body><section id="displayView" style="display:none;min-height:100vh;padding:7vh 6vw;background:radial-gradient(ellipse at top,#245344,#102b24 65%);color:#fff8e9"><h1 style="text-align:center;color:#f2c66d;font-size:clamp(28px,5vw,54px)">🎄 Family Christmas Quiz 🎄</h1><div id="displaySubtitle" style="text-align:center;color:#c9d8cf;font-size:clamp(16px,2.4vw,25px);margin:5vh 0">Verbinde mit dem Quiz …</div><div id="displayScores" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3vw;max-width:1100px;margin:auto"></div></section><main>
 <header class="top"><div class="tree">🎄 ✨ 🎄</div><h1>Christmas Family Quiz</h1><p>Die große Familien-Quizshow · The family game show</p></header>
 
 <section id="setupView" class="panel">
@@ -71,6 +71,7 @@ button{cursor:pointer;font-weight:700;touch-action:manipulation}.primary{backgro
 </section>
 <p class="footer">10 Fragen pro Duell · <span id="questionPoolCount"></span> Fragen im Pool · Deutsch & English ❤️</p>
 </main>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <script>
 const Q=[
  [
@@ -1615,6 +1616,29 @@ const Q=[
  ]
 ];
 const $=id=>document.getElementById(id);
+const FIREBASE_CONFIG={apiKey:"AIzaSyB9U8kJVgkCLiXR4jOxRy9IZullZd1mO0M",authDomain:"family-christmas-quiz.firebaseapp.com",databaseURL:"https://family-christmas-quiz-default-rtdb.europe-west1.firebasedatabase.app",projectId:"family-christmas-quiz",storageBucket:"family-christmas-quiz.firebasestorage.app",messagingSenderId:"875422988125",appId:"1:875422988125:web:56f5c043935c538d225ab4"};
+const DISPLAY_MODE=new URLSearchParams(location.search).get("display")==="1";
+let liveRef=null,liveReady=Promise.resolve(false);
+try{
+ if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
+ const auth=firebase.auth(),db=firebase.database();
+ liveRef=db.ref("games/family-christmas-quiz");
+ liveReady=auth.signInAnonymously().then(()=>true).catch(err=>{console.error(err);if(DISPLAY_MODE)$("displaySubtitle").textContent="Anmeldung fehlgeschlagen – bitte neu laden.";return false});
+ if(DISPLAY_MODE){document.querySelector("main").style.display="none";$("displayView").style.display="block";liveReady.then(ok=>{if(ok)liveRef.on("value",snap=>renderDisplay(snap.val()))})}
+}catch(err){console.error(err);if(DISPLAY_MODE){document.querySelector("main").style.display="none";$("displayView").style.display="block";$("displaySubtitle").textContent="Firebase-Verbindung fehlgeschlagen."}}
+function escapeDisplay(v){return String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
+function renderDisplay(data){
+ if(!data){$("displaySubtitle").textContent="Warte auf den Spielstand des Quiz …";return}
+ const names=data.teamNames||[],phase=data.phase||"between",ids=phase==="game"?[data.activeA,data.activeB]:Array.from({length:data.teamCount||4},(_,i)=>i);
+ if(phase==="game")$("displaySubtitle").textContent="AKTUELLES DUELL · "+(data.matchLabel||"");
+ else $("displaySubtitle").textContent="GESAMTPUNKTSTAND · Zwischen den Duellen";
+ if(phase!=="game")ids.sort((a,b)=>(data.totals[b]||0)-(data.totals[a]||0));
+ $("displayScores").innerHTML=ids.map((i,pos)=>"<div style='background:#193b31;border:2px solid #47705d;border-radius:24px;padding:4vh 2vw;text-align:center'><div style='font-size:clamp(22px,3vw,38px);font-weight:800'>"+(phase!=="game"&&pos===0?"🏆 ":"")+escapeDisplay(names[i]||("Team "+(i+1)))+"</div><div style='font-size:clamp(64px,12vw,140px);line-height:1.15;font-weight:900;color:#f2c66d'>"+(phase==="game"?(data.roundPoints[i]||0):(data.totals[i]||0))+"</div><div style='font-size:clamp(16px,2vw,24px);color:#c9d8cf'>"+(phase==="game"?"Punkte in dieser Runde":"Gesamtpunkte")+"</div></div>").join("");
+}
+function publishLive(phase){
+ if(DISPLAY_MODE||!liveRef)return;
+ liveReady.then(ok=>{if(ok)liveRef.set({phase,teamNames,teamCount,totals,roundPoints,activeA,activeB,matchIndex,matchLabel:teamName(activeA)+" gegen "+teamName(activeB),updatedAt:Date.now()}).catch(console.error)});
+}
 document.getElementById("questionPoolCount").textContent=Q.length;
 let musicEnabled=true;
 const quizAudio=$("quizAudio");
@@ -1637,6 +1661,7 @@ function fillTeamSelects(){
 function renderSetupScores(){
  $("setupScores").innerHTML="";
  for(let i=0;i<teamCount;i++){const d=document.createElement("div");d.className="team";d.innerHTML="<strong>"+safeTeamName(i)+"</strong><div class='score'>"+totals[i]+"</div><span class='small'>Gesamtpunkte</span>";$("setupScores").append(d)}
+ publishLive("between");
 }
 function sortedTeams(){return Array.from({length:teamCount},(_,i)=>i).sort((a,b)=>totals[b]-totals[a])}
 function renderStandings(target){
@@ -1662,6 +1687,7 @@ function renderMatch(){
  if(pointAwarded){
   const undo=document.createElement("button");undo.textContent="↶ Punkt zurücknehmen";undo.className="gold";undo.style.gridColumn="1 / -1";undo.onclick=undoAward;$("awardButtons").append(undo);
  }
+ publishLive("game");
 }
 function showQuestion(){
  const q=Q[roundQuestions[qIndex]];revealed=false;pointAwarded=false;
