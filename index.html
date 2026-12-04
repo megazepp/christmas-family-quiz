@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102b24"><title>Christmas Family Quiz</title>
+<style>
+:root{color-scheme:dark;--bg:#102b24;--panel:#193b31;--gold:#f2c66d;--red:#a83d42;--cream:#fff8e9;--muted:#c9d8cf}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#245344,var(--bg) 65%);color:var(--cream);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+main{max-width:760px;margin:auto;padding:20px 16px 48px}.top{text-align:center;padding:16px 0 20px}.top .tree{font-size:38px}.top h1{font-size:clamp(28px,7vw,42px);margin:5px 0;color:var(--gold)}.top p{margin:0;color:var(--muted)}
+.panel{background:rgba(25,59,49,.96);border:1px solid #47705d;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 12px 30px #0003}
+h2{font-size:19px;margin:0 0 14px;color:var(--gold)}label{display:block;color:var(--muted);font-size:14px;margin-bottom:6px}
+select,button{font:inherit;border-radius:13px;border:1px solid #668474;padding:13px;background:#102b24;color:var(--cream);width:100%;min-height:48px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.team{background:#102b24;border-radius:14px;padding:12px;border:1px solid #426653}.team strong{display:block}.score{font-size:26px;color:var(--gold);font-weight:800;margin-top:4px}
+button{cursor:pointer;font-weight:700;touch-action:manipulation}.primary{background:var(--red);border-color:#d66b6d}.gold{background:var(--gold);color:#182a20;border-color:var(--gold)}button:disabled{opacity:.45}
+.question{font-size:clamp(22px,5vw,30px);line-height:1.3;font-weight:750;margin:12px 0 20px}.answer{background:#102b24;border:1px dashed var(--gold);border-radius:14px;padding:15px;margin:12px 0;color:var(--gold);font-size:19px;font-weight:700}
+.meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:13px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.small{font-size:13px;color:var(--muted);line-height:1.5}.hidden{display:none!important}.scorebuttons{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.scorebuttons button{font-size:14px;padding:10px}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
+@media(max-width:420px){main{padding:12px}.panel{padding:14px}.row{grid-template-columns:1fr}.teams{gap:7px}.team{padding:10px}}
+</style></head>
+<body><main>
+<header class="top"><div class="tree">🎄 ✨ 🎄</div><h1>Christmas Family Quiz</h1><p>Die große Familien-Quizshow · The family game show</p></header>
+<section class="panel"><h2>1. Spiel einstellen</h2>
+<div class="row"><div><label for="teamCount">Anzahl Teams</label><select id="teamCount"><option value="2">2 Teams</option><option value="3">3 Teams</option><option value="4" selected>4 Teams</option></select></div>
+<div><label for="lang">Fragensprache / Question language</label><select id="lang"><option value="de">Deutsch</option><option value="en">English</option></select></div></div>
+<p class="small">Die Teams heißen automatisch Team 1 bis Team 4. Wählt pro Duell zwei Teams aus. Für die beiden englischsprachigen Familienmitglieder einfach English einstellen und sie gegeneinander antreten lassen.</p>
+<div class="row"><div><label for="teamA">Duell – Team A</label><select id="teamA"></select></div><div><label for="teamB">Duell – Team B</label><select id="teamB"></select></div></div>
+<div class="teams" id="scoreboard" style="margin-top:14px"></div></section>
+<section class="panel"><h2>2. Quizfrage</h2><div class="meta"><span id="counter">Frage 1 von 100</span><span id="category">Allgemeinwissen</span></div>
+<div class="question" id="question">Drücke auf „Quiz starten“, um loszulegen!</div>
+<div id="answer" class="answer hidden"></div>
+<div class="actions"><button id="reveal" class="gold">Antwort aufdecken</button><button id="next" class="primary">Nächste Frage →</button></div>
+<p class="small" id="status" aria-live="polite">Die Spielleitung liest die Frage laut vor. Die Antwort bleibt verborgen, bis du sie aufdeckst.</p></section>
+<section class="panel"><h2>3. Punkte vergeben</h2><p class="small">Nach jeder Frage kannst du dem Team, das richtig geantwortet hat, einen Punkt geben.</p><div class="scorebuttons" id="awardButtons"></div><button id="undo" style="margin-top:10px">Letzte Punktevergabe rückgängig</button></section>
+<div class="actions"><button id="start" class="gold">▶ Quiz starten / neu mischen</button><button id="reset" >Punktestand zurücksetzen</button></div>
+<p class="footer">100 family-friendly questions · Deutsch & English · Made for Christmas together ❤️</p>
+</main>
+<script>
+const Q=[
+["Weihnachten","Wie viele Tage hat eine normale Woche?","How many days are in a standard week?","7","7"],
+["Natur","Welches Tier ist das größte Säugetier der Erde?","What is the largest mammal on Earth?","Der Blauwal","The blue whale"],
+["Essen","Aus welcher Frucht werden Rosinen gemacht?","Raisins are made from which fruit?","Weintrauben","Grapes"],
+["Geografie","Wie viele Kontinente gibt es üblicherweise?","How many continents are commonly recognized?","7","7"],
+["Wissenschaft","Welcher Planet ist als Roter Planet bekannt?","Which planet is known as the Red Planet?","Mars","Mars"],
+["Tiere","Wie nennt man ein junges Schaf?","What is a young sheep called?","Lamm","Lamb"],
+["Alltag","Wie viele Minuten hat eine Stunde?","How many minutes are in an hour?","60","60"],
+["Natur","Welche Farbe entsteht, wenn man Blau und Gelb mischt?","What color do you get when you mix blue and yellow?","Grün","Green"],
+["Geografie","In welchem Ozean liegen die Malediven?","In which ocean are the Maldives?","Indischer Ozean","Indian Ocean"],
+["Wissenschaft","Welches Gas nehmen Pflanzen hauptsächlich aus der Luft auf?","Which gas do plants mainly absorb from the air?","Kohlenstoffdioxid","Carbon dioxide"],
+["Tiere","Wie viele Beine hat eine Spinne?","How many legs does a spider have?","8","8"],
+["Essen","Welches Gewürz wird aus der Rinde eines Baumes gewonnen?","Which spice is made from tree bark?","Zimt","Cinnamon"],
+["Geografie","Was ist die Hauptstadt von Japan?","What is the capital of Japan?","Tokio","Tokyo"],
+["Körper","Welches Organ pumpt Blut durch den Körper?","Which organ pumps blood around the body?","Das Herz","The heart"],
+["Sport","Wie viele Ringe hat das olympische Symbol?","How many rings are on the Olympic symbol?","5","5"],
+["Natur","Wie nennt man gefrorenes Wasser?","What do we call frozen water?","Eis","Ice"],
+["Wissenschaft","Bei wie viel Grad Celsius gefriert Wasser ungefähr?","At about what temperature does water freeze in Celsius?","0 °C","0°C"],
+["Tiere","Welcher Vogel kann rückwärts fliegen?","Which bird can fly backwards?","Kolibri","Hummingbird"],
+["Essen","Aus welchem Land stammt Sushi ursprünglich?","Which country did sushi originate in?","Japan","Japan"],
+["Geografie","Welches Land hat die Form eines Stiefels?","Which country is shaped like a boot?","Italien","Italy"],
+["Allgemeinwissen","Wie viele Seiten hat ein Würfel?","How many faces does a cube have?","6","6"],
+["Natur","Wie heißt die Wissenschaft von den Sternen und Planeten?","What is the science of stars and planets called?","Astronomie","Astronomy"],
+["Tiere","Welches Landtier ist besonders für seinen langen Hals bekannt?","Which land animal is famous for its long neck?","Giraffe","Giraffe"],
+["Essen","Welche Frucht ist für ihre gelbe Schale und gebogene Form bekannt?","Which fruit is known for its yellow peel and curved shape?","Banane","Banana"],
+["Geografie","Auf welchem Kontinent liegt Brasilien?","On which continent is Brazil?","Südamerika","South America"],
+["Wissenschaft","Wie viele Farben hat ein klassischer Regenbogen?","How many colors are traditionally named in a rainbow?","7","7"],
+["Tiere","Wie nennt man die Wohnung eines Bienenvolks?","What is the home of a colony of bees called?","Bienenstock","Beehive"],
+["Körper","Wie viele Sinne werden traditionell beim Menschen genannt?","How many senses are traditionally listed for humans?","5","5"],
+["Alltag","Welcher Monat kommt direkt nach September?","Which month comes directly after September?","Oktober","October"],
+["Geografie","Welcher ist der größte Kontinent?","What is the largest continent?","Asien","Asia"],
+["Natur","Wie nennt man Wasser, das als Dampf aufsteigt?","What do we call water when it rises as a gas?","Wasserdampf","Water vapour"],
+["Tiere","Welches Tier trägt sein Haus auf dem Rücken?","Which animal carries its home on its back?","Schnecke","Snail"],
+["Essen","Was ist die Hauptzutat von Guacamole?","What is the main ingredient in guacamole?","Avocado","Avocado"],
+["Sport","Wie viele Spieler hat eine Fußballmannschaft gleichzeitig auf dem Feld?","How many players does one soccer team have on the field?","11","11"],
+["Wissenschaft","Welcher Stern steht im Zentrum unseres Sonnensystems?","Which star is at the center of our solar system?","Die Sonne","The Sun"],
+["Geografie","Welcher Fluss fließt durch Paris?","Which river flows through Paris?","Die Seine","The Seine"],
+["Tiere","Welches Säugetier legt Eier: Schnabeltier oder Delfin?","Which mammal lays eggs: platypus or dolphin?","Schnabeltier","Platypus"],
+["Alltag","Wie viele Monate haben 31 Tage?","How many months have 31 days?","7","7"],
+["Natur","Wie nennt man den Lebensraum eines Tieres?","What do we call an animal's natural living place?","Lebensraum / Habitat","Habitat"],
+["Essen","Aus welcher Bohne wird Schokolade hergestellt?","Chocolate is made from which bean?","Kakaobohne","Cocoa bean"],
+["Geografie","Welches Meer liegt zwischen Europa und Afrika?","Which sea lies between Europe and Africa?","Mittelmeer","Mediterranean Sea"],
+["Wissenschaft","Was misst ein Thermometer?","What does a thermometer measure?","Temperatur","Temperature"],
+["Tiere","Wie nennt man eine Gruppe von Wölfen?","What is a group of wolves called?","Rudel","Pack"],
+["Körper","Welche Körperteile benutzt man zum Hören?","Which body parts do we use to hear?","Ohren","Ears"],
+["Alltag","Wie viele Ecken hat ein Dreieck?","How many corners does a triangle have?","3","3"],
+["Natur","Wie nennt man den Prozess, bei dem Pflanzen Licht nutzen, um Nahrung herzustellen?","What is the process called when plants use light to make food?","Fotosynthese","Photosynthesis"],
+["Geografie","Was ist die Hauptstadt von Kanada?","What is the capital of Canada?","Ottawa","Ottawa"],
+["Tiere","Welches Tier ist bekannt für einen Beutel, in dem es sein Junges trägt?","Which animal is known for carrying its baby in a pouch?","Känguru","Kangaroo"],
+["Essen","Welches Getränk wird traditionell aus Teeblättern aufgegossen?","Which drink is traditionally brewed from tea leaves?","Tee","Tea"],
+["Wissenschaft","Wie viele Planeten hat unser Sonnensystem?","How many planets are in our solar system?","8","8"],
+["Natur","Welche Jahreszeit folgt auf den Frühling?","Which season comes after spring?","Sommer","Summer"],
+["Tiere","Wie heißt das schnellste Landtier?","What is the fastest land animal?","Gepard","Cheetah"],
+["Geografie","In welchem Land befinden sich die Pyramiden von Gizeh?","In which country are the Pyramids of Giza?","Ägypten","Egypt"],
+["Allgemeinwissen","Wie viele Stunden hat ein Tag?","How many hours are in a day?","24","24"],
+["Essen","Welches Gemüse bringt einen beim Schneiden oft zum Weinen?","Which vegetable often makes people cry when they cut it?","Zwiebel","Onion"],
+["Wissenschaft","Welches Metall ist bei Raumtemperatur flüssig?","Which metal is liquid at room temperature?","Quecksilber","Mercury"],
+["Tiere","Welches Tier hat schwarze und weiße Streifen?","Which animal has black and white stripes?","Zebra","Zebra"],
+["Geografie","Welches Land ist berühmt für die Stadt Rio de Janeiro?","Which country is famous for the city of Rio de Janeiro?","Brasilien","Brazil"],
+["Natur","Wie nennt man einen jungen Frosch mit Schwanz?","What is a young frog with a tail called?","Kaulquappe","Tadpole"],
+["Alltag","Wie viele Sekunden hat eine Minute?","How many seconds are in a minute?","60","60"],
+["Essen","Welches italienische Gericht besteht oft aus Teig, Tomatensauce und Käse?","Which Italian dish often has dough, tomato sauce and cheese?","Pizza","Pizza"],
+["Wissenschaft","Welches natürliche Material ist bekannt dafür, sehr hart zu sein und wird für Schmuck verwendet?","Which natural material is known for being very hard and used in jewellery?","Diamant","Diamond"],
+["Tiere","Wie nennt man das Zuhause eines Löwen?","What is a lion's family group called?","Rudel","Pride"],
+["Geografie","Welcher Kontinent ist auch ein Land?","Which continent is also a country?","Australien","Australia"],
+["Natur","Was brauchen die meisten Pflanzen neben Wasser und Licht aus dem Boden?","What do most plants need from the soil besides water and light?","Nährstoffe","Nutrients"],
+["Körper","Wie viele Zähne hat ein Erwachsener normalerweise inklusive Weisheitszähnen?","How many teeth does an adult normally have, including wisdom teeth?","32","32"],
+["Alltag","Welcher Wochentag kommt nach Freitag?","Which day comes after Friday?","Samstag","Saturday"],
+["Tiere","Welches Meerestier hat acht Arme?","Which sea creature has eight arms?","Krake / Oktopus","Octopus"],
+["Geografie","Wie heißt die Hauptstadt von Australien?","What is the capital of Australia?","Canberra","Canberra"],
+["Wissenschaft","Was zieht Gegenstände zur Erde?","What pulls objects toward Earth?","Schwerkraft","Gravity"],
+["Essen","Aus welcher Frucht wird Cider häufig hergestellt?","Which fruit is commonly used to make cider?","Apfel","Apple"],
+["Natur","Wie nennt man einen großen natürlichen Wasserfall?","What do we call water falling naturally over a steep edge?","Wasserfall","Waterfall"],
+["Tiere","Welches Tier ist für sein Gedächtnis und seinen Rüssel bekannt?","Which animal is known for its memory and trunk?","Elefant","Elephant"],
+["Allgemeinwissen","Wie viele Farben hat die Flagge Frankreichs?","How many colors are on the flag of France?","3","3"],
+["Wissenschaft","Welches Instrument zeigt die Himmelsrichtungen an?","Which instrument shows the cardinal directions?","Kompass","Compass"],
+["Geografie","Auf welchem Kontinent liegt Kenia?","On which continent is Kenya?","Afrika","Africa"],
+["Tiere","Welcher Vogel ist das Symbol für Frieden?","Which bird is a common symbol of peace?","Taube","Dove"],
+["Essen","Welches Lebensmittel wird aus Milch hergestellt und kann gereift werden?","Which food is made from milk and can be aged?","Käse","Cheese"],
+["Alltag","Wie viele Buchstaben hat das englische Alphabet?","How many letters are in the English alphabet?","26","26"],
+["Natur","Wie nennt man die feste äußere Schicht der Erde?","What is the solid outer layer of Earth called?","Erdkruste","Earth's crust"],
+["Tiere","Welches Tier kann seine Farbe zur Tarnung ändern?","Which animal can change its color for camouflage?","Chamäleon","Chameleon"],
+["Geografie","Welches Gebirge trennt Europa und Asien teilweise?","Which mountain range partly separates Europe and Asia?","Ural","Ural Mountains"],
+["Wissenschaft","Wie heißt die Kraft, die Magnete anzieht oder abstößt?","What is the force associated with magnets attracting or repelling?","Magnetismus","Magnetism"],
+["Essen","Welches Gewürz ist typisch gelb und wird oft in Curry verwendet?","Which spice is typically yellow and often used in curry?","Kurkuma","Turmeric"],
+["Natur","Wie nennt man einen sehr langen Zeitraum von 100 Jahren?","What is a period of 100 years called?","Jahrhundert","Century"],
+["Tiere","Welches Tier schnurrt häufig?","Which animal commonly purrs?","Katze","Cat"],
+["Geografie","Welcher berühmte Turm steht in Pisa?","Which famous tower is in Pisa?","Der Schiefe Turm von Pisa","Leaning Tower of Pisa"],
+["Alltag","Wie viele Tage hat ein Schaltjahr?","How many days are in a leap year?","366","366"],
+["Wissenschaft","Welcher Teil einer Pflanze nimmt meist Wasser aus dem Boden auf?","Which part of a plant usually absorbs water from the soil?","Wurzeln","Roots"],
+["Tiere","Welches Tier baut Dämme in Flüssen?","Which animal builds dams in rivers?","Biber","Beaver"],
+["Geografie","Welche Sprache wird in Brasilien hauptsächlich gesprochen?","Which language is mainly spoken in Brazil?","Portugiesisch","Portuguese"],
+["Essen","Welche Nuss steckt klassisch in Marzipan?","Which nut is traditionally used to make marzipan?","Mandel","Almond"],
+["Natur","Was entsteht, wenn Wasserdampf in der Luft abkühlt und zu kleinen Tropfen wird?","What forms when water vapour cools into tiny droplets in the air?","Wolken","Clouds"],
+["Allgemeinwissen","Wie viele Farben hat eine Ampel üblicherweise?","How many colors does a standard traffic light have?","3","3"],
+["Tiere","Welches Tier ist bekannt dafür, Honig zu produzieren?","Which animal is known for producing honey?","Honigbiene","Honeybee"],
+["Geografie","Welches Land hat die Städte Madrid und Barcelona?","Which country has the cities Madrid and Barcelona?","Spanien","Spain"],
+["Wissenschaft","Was ist H2O allgemein bekannt als?","What is H2O commonly known as?","Wasser","Water"],
+["Natur","Wie nennt man die Zeit, in der die Sonne untergeht?","What is the time when the sun goes below the horizon called?","Sonnenuntergang","Sunset"],
+["Tiere","Welches Tier ist das größte an Land lebende Säugetier?","What is the largest land-living mammal?","Afrikanischer Elefant","African elephant"],
+["Alltag","Wie viele Monate hat ein Jahr?","How many months are in a year?","12","12"]
+];
+let order=[],index=0,scores=[0,0,0,0],history=[],started=false,shown=false;
+const $=id=>document.getElementById(id);
+function setupTeams(){let n=+$("teamCount").value;for(let id of ["teamA","teamB"]){let s=$(id),old=s.value;s.innerHTML="";for(let i=0;i<n;i++){let o=document.createElement("option");o.value=i;o.textContent="Team "+(i+1);s.append(o)}s.value=id==="teamB"?String(Math.min(1,n-1)):"0"}renderScores();renderAwards()}
+function renderScores(){let n=+$("teamCount").value;$("scoreboard").innerHTML="";for(let i=0;i<n;i++){let d=document.createElement("div");d.className="team";d.innerHTML="<strong>Team "+(i+1)+"</strong><div class='score'>"+scores[i]+" Punkte</div>";$("scoreboard").append(d)}}
+function renderAwards(){let n=+$("teamCount").value;$("awardButtons").innerHTML="";for(let i=0;i<n;i++){let b=document.createElement("button");b.textContent="＋ 1 Punkt für Team "+(i+1);b.onclick=()=>{scores[i]++;history.push(i);renderScores();$("status").textContent="Punkt für Team "+(i+1)+"!";};$("awardButtons").append(b)}}
+function showQuestion(){if(!started)return;let q=Q[order[index]];$("counter").textContent="Frage "+(index+1)+" von "+Q.length;$("category").textContent=q[0];$("question").textContent=$("lang").value==="de"?q[1]:q[2];$("answer").textContent=($("lang").value==="de"?"Antwort: ":"Answer: ")+( $("lang").value==="de"?q[3]:q[4]);$("answer").classList.add("hidden");shown=false;$("reveal").disabled=false;$("status").textContent="Die Spielleitung liest die Frage laut vor. Die Antwort bleibt verborgen, bis du sie aufdeckst."}
+$("start").onclick=()=>{order=Array.from({length:Q.length},(_,i)=>i);for(let i=order.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}index=0;started=true;showQuestion()};
+$("reveal").onclick=()=>{if(!started){$("status").textContent="Bitte zuerst auf „Quiz starten“ tippen.";return}shown=true;$("answer").classList.remove("hidden");$("reveal").disabled=true};
+$("next").onclick=()=>{if(!started){$("status").textContent="Bitte zuerst auf „Quiz starten“ tippen.";return}index=(index+1)%Q.length;showQuestion()};
+$("undo").onclick=()=>{let i=history.pop();if(i===undefined){$("status").textContent="Es gibt keine Punktevergabe zum Rückgängigmachen.";return}scores[i]=Math.max(0,scores[i]-1);renderScores();$("status").textContent="Letzte Punktevergabe rückgängig gemacht."};
+$("reset").onclick=()=>{scores=[0,0,0,0];history=[];renderScores();$("status").textContent="Punktestand zurückgesetzt."};
+$("teamCount").onchange=()=>{scores=[0,0,0,0];history=[];setupTeams()};
+$("lang").onchange=()=>{if(started)showQuestion()};
+setupTeams();
+</script></body></html>
