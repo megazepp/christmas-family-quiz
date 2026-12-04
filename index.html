@@ -2151,6 +2151,7 @@ function renderMatch(){
  publishLive("game");
 }
 function showQuestion(){
+ stopQuizTimer(false);
  const q=Q[roundQuestions[qIndex]];revealed=false;pointAwarded=false;
  $("questionCounter").textContent="FRAGE "+(qIndex+1)+" / 10";
  $("category").textContent=q[0]==="Schätzen"?(language==="de"?"SCHÄTZFRAGE":"ESTIMATION"):q[0].toUpperCase();
