@@ -47,7 +47,7 @@ button{cursor:pointer;font-weight:700;touch-action:manipulation}.primary{backgro
   <div id="answer" class="answer hidden"></div>
   <div class="actions"><button id="reveal" class="gold">Antwort zeigen</button><button id="next" class="primary">Nächste Frage →</button></div>
   <p id="gameStatus" class="small" aria-live="polite">Antwort aufdecken und dann den Punkt vergeben.</p>
-  <audio id="quizAudio" src="https://megazepp.github.io/christmas-family-quiz/quizmusic.mp3" preload="auto" loop controls style="display:block;width:100%;margin-top:10px"></audio><button id="musicToggle" type="button" style="margin-top:8px">♫ Quizmusik: An</button>
+  <audio id="quizAudio" src="https://megazepp.github.io/christmas-family-quiz/quizmusic.mp3" preload="auto" loop></audio><button id="playMusic" type="button" class="gold" style="margin-top:10px">▶ Musik abspielen</button><button id="musicToggle" type="button" style="margin-top:8px">♫ Quizmusik: An</button>
  </div>
  <div class="panel">
   <h2>Wer bekommt den Punkt?</h2>
@@ -442,8 +442,8 @@ document.getElementById("questionPoolCount").textContent=Q.length;
 let musicEnabled=true;
 const quizAudio=$("quizAudio");
 quizAudio.volume=0.35;
-function startMusic(){if(!musicEnabled)return;quizAudio.play().catch(e=>{console.warn("Quizmusik konnte nicht gestartet werden",e);$("gameStatus").textContent="Musik bitte über den Player unten manuell starten."})}
-function stopMusic(){quizAudio.pause();quizAudio.currentTime=0}
+function startMusic(){if(!musicEnabled)return;quizAudio.play().then(()=>{$("playMusic").textContent="Ⅱ Musik pausieren"}).catch(e=>{console.warn("Quizmusik konnte nicht gestartet werden",e);$("gameStatus").textContent="Bitte auf „Musik abspielen“ tippen."})}
+function stopMusic(){quizAudio.pause();quizAudio.currentTime=0;const b=$("playMusic");if(b)b.textContent="▶ Musik abspielen"}
 let teamNames=["Team 1","Team 2","Team 3","Team 4"], teamCount=4, totals=[0,0,0,0], roundPoints=[0,0,0,0], played=[], round=1, roundQuestions=[], qIndex=0, activeA=0, activeB=1, language="de", revealed=false, pointAwarded=false, roundHistory=[], schedule=[], matchIndex=0;
 function showView(id){["setupView","gameView","roundEndView","standingsView"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
 function teamName(i){return teamNames[i]||("Team "+(i+1))}
@@ -516,6 +516,7 @@ $("teamCount").addEventListener("change",()=>{fillTeamSelects();renderTeamNameIn
 $("teamA").addEventListener("change",()=>{if($("teamA").value===$("teamB").value)$("teamB").value=String((+$("teamA").value+1)%teamCount)});
 $("teamB").addEventListener("change",()=>{if($("teamA").value===$("teamB").value)$("teamA").value=String((+$("teamB").value+1)%teamCount)});
 $("startRound").onclick=startRound;
+$("playMusic").onclick=()=>{if(quizAudio.paused)startMusic();else{quizAudio.pause();$("playMusic").textContent="▶ Musik abspielen"}};
 $("musicToggle").onclick=()=>{musicEnabled=!musicEnabled;if(musicEnabled){$("musicToggle").textContent="♫ Quizmusik: An";if(!$("gameView").classList.contains("hidden"))startMusic()}else{$("musicToggle").textContent="♫ Quizmusik: Aus";stopMusic()}};
 $("reveal").onclick=revealAnswer;
 $("next").onclick=nextQuestion;
