@@ -68,7 +68,7 @@ button{cursor:pointer;font-weight:700;touch-action:manipulation}.primary{backgro
  <div id="finalScores"></div>
  <button id="backSetup" class="gold" style="margin-top:16px">Zurück zur Auswahl</button>
 </section>
-<p class="footer">3 Runden · 10 Fragen pro Runde · 100+ Fragen im Pool · Deutsch & English ❤️</p>
+<p class="footer">10 Fragen pro Duell · <span id="questionPoolCount"></span> Fragen im Pool · Deutsch & English ❤️</p>
 </main>
 <script>
 const Q=[
@@ -437,6 +437,7 @@ const Q=[
 ["Alltag und Logik","Wie viele Zentimeter sind 3 Meter?","How many centimeters are 3 meters?","300","300"]
 ];
 const $=id=>document.getElementById(id);
+document.getElementById("questionPoolCount").textContent=Q.length;
 let teamNames=["Team 1","Team 2","Team 3","Team 4"], teamCount=4, totals=[0,0,0,0], roundPoints=[0,0,0,0], played=[], round=1, roundQuestions=[], qIndex=0, activeA=0, activeB=1, language="de", revealed=false, pointAwarded=false, roundHistory=[], schedule=[], matchIndex=0;
 function showView(id){["setupView","gameView","roundEndView","standingsView"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
 function teamName(i){return teamNames[i]||("Team "+(i+1))}
