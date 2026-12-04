@@ -6,33 +6,71 @@
 <style>
 :root{color-scheme:dark;--bg:#102b24;--panel:#193b31;--gold:#f2c66d;--red:#a83d42;--cream:#fff8e9;--muted:#c9d8cf}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#245344,var(--bg) 65%);color:var(--cream);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
-main{max-width:760px;margin:auto;padding:20px 16px 48px}.top{text-align:center;padding:16px 0 20px}.top .tree{font-size:38px}.top h1{font-size:clamp(28px,7vw,42px);margin:5px 0;color:var(--gold)}.top p{margin:0;color:var(--muted)}
-.panel{background:rgba(25,59,49,.96);border:1px solid #47705d;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 12px 30px #0003}
+main{max-width:760px;margin:auto;padding:16px 14px 40px}.top{text-align:center;padding:12px 0 16px}.tree{font-size:34px}.top h1{font-size:clamp(27px,7vw,40px);margin:4px 0;color:var(--gold)}.top p{margin:0;color:var(--muted)}
+.panel{background:rgba(25,59,49,.97);border:1px solid #47705d;border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 12px 30px #0003}
 h2{font-size:19px;margin:0 0 14px;color:var(--gold)}label{display:block;color:var(--muted);font-size:14px;margin-bottom:6px}
 select,button{font:inherit;border-radius:13px;border:1px solid #668474;padding:13px;background:#102b24;color:var(--cream);width:100%;min-height:48px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.team{background:#102b24;border-radius:14px;padding:12px;border:1px solid #426653}.team strong{display:block}.score{font-size:26px;color:var(--gold);font-weight:800;margin-top:4px}
+.team{background:#102b24;border-radius:14px;padding:12px;border:1px solid #426653}.team strong{display:block}.score{font-size:27px;color:var(--gold);font-weight:850;margin-top:3px}
 button{cursor:pointer;font-weight:700;touch-action:manipulation}.primary{background:var(--red);border-color:#d66b6d}.gold{background:var(--gold);color:#182a20;border-color:var(--gold)}button:disabled{opacity:.45}
-.question{font-size:clamp(22px,5vw,30px);line-height:1.3;font-weight:750;margin:12px 0 20px}.answer{background:#102b24;border:1px dashed var(--gold);border-radius:14px;padding:15px;margin:12px 0;color:var(--gold);font-size:19px;font-weight:700}
-.meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:13px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.small{font-size:13px;color:var(--muted);line-height:1.5}.hidden{display:none!important}.scorebuttons{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.scorebuttons button{font-size:14px;padding:10px}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
-@media(max-width:420px){main{padding:12px}.panel{padding:14px}.row{grid-template-columns:1fr}.teams{gap:7px}.team{padding:10px}}
+.question{font-size:clamp(23px,5.7vw,32px);line-height:1.28;font-weight:800;margin:16px 0 22px;min-height:90px}
+.answer{background:#102b24;border:1px dashed var(--gold);border-radius:14px;padding:15px;margin:12px 0;color:var(--gold);font-size:19px;font-weight:750}
+.meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:13px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.small{font-size:13px;color:var(--muted);line-height:1.5}.hidden{display:none!important}
+.scorebuttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}.scorebuttons button{font-size:14px;padding:10px}.center{text-align:center}.roundBadge{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:99px;padding:7px 13px;font-weight:800;font-size:13px}
+.bigscore{font-size:clamp(38px,10vw,64px);font-weight:900;color:var(--gold);line-height:1.1;margin:8px 0}.teamline{display:flex;justify-content:space-between;gap:12px;padding:12px;border-bottom:1px solid #47705d}.teamline:last-child{border:0}.winner{color:var(--gold);font-weight:850}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
+@media(max-width:420px){main{padding:10px}.panel{padding:14px}.row{grid-template-columns:1fr}.team{padding:10px}}
 </style></head>
 <body><main>
 <header class="top"><div class="tree">🎄 ✨ 🎄</div><h1>Christmas Family Quiz</h1><p>Die große Familien-Quizshow · The family game show</p></header>
-<section class="panel"><h2>1. Spiel einstellen</h2>
-<div class="row"><div><label for="teamCount">Anzahl Teams</label><select id="teamCount"><option value="2">2 Teams</option><option value="3">3 Teams</option><option value="4" selected>4 Teams</option></select></div>
-<div><label for="lang">Fragensprache / Question language</label><select id="lang"><option value="de">Deutsch</option><option value="en">English</option></select></div></div>
-<p class="small">Die Teams heißen automatisch Team 1 bis Team 4. Wählt pro Duell zwei Teams aus. Für die beiden englischsprachigen Familienmitglieder einfach English einstellen und sie gegeneinander antreten lassen.</p>
-<div class="row"><div><label for="teamA">Duell – Team A</label><select id="teamA"></select></div><div><label for="teamB">Duell – Team B</label><select id="teamB"></select></div></div>
-<div class="teams" id="scoreboard" style="margin-top:14px"></div></section>
-<section class="panel"><h2>2. Quizfrage</h2><div class="meta"><span id="counter">Frage 1 von 100</span><span id="category">Allgemeinwissen</span></div>
-<div class="question" id="question">Drücke auf „Quiz starten“, um loszulegen!</div>
-<div id="answer" class="answer hidden"></div>
-<div class="actions"><button id="reveal" class="gold">Antwort aufdecken</button><button id="next" class="primary">Nächste Frage →</button></div>
-<p class="small" id="status" aria-live="polite">Die Spielleitung liest die Frage laut vor. Bei Schätzfragen gewinnt die Schätzung, die der Zielzahl am nächsten kommt.</p></section>
-<section class="panel"><h2>3. Punkte vergeben</h2><p class="small">Nach jeder Frage kannst du dem Team, das richtig geantwortet hat, einen Punkt geben.</p><div class="scorebuttons" id="awardButtons"></div><button id="undo" style="margin-top:10px">Letzte Punktevergabe rückgängig</button></section>
-<div class="actions"><button id="start" class="gold">▶ Quiz starten / neu mischen</button><button id="reset" >Punktestand zurücksetzen</button></div>
-<p class="footer">110+ family-friendly questions, including estimation rounds · Deutsch & English · Made for Christmas together ❤️</p>
+
+<section id="setupView" class="panel">
+ <div class="center"><span class="roundBadge" id="setupRound">RUNDE 1 VON 3</span></div>
+ <h2 style="margin-top:14px">Wer tritt gegeneinander an?</h2>
+ <div class="row">
+  <div><label for="teamCount">Anzahl Teams</label><select id="teamCount"><option value="2">2 Teams</option><option value="3">3 Teams</option><option value="4" selected>4 Teams</option></select></div>
+  <div><label for="lang">Sprache / Language</label><select id="lang"><option value="de">Deutsch</option><option value="en">English</option></select></div>
+ </div>
+ <div class="row" style="margin-top:12px">
+  <div><label for="teamA">Team A</label><select id="teamA"></select></div>
+  <div><label for="teamB">Team B</label><select id="teamB"></select></div>
+ </div>
+ <p class="small">Jede Runde hat 10 Fragen. Insgesamt gibt es 3 Runden. Bereits gespielte Fragen kommen nicht noch einmal dran.</p>
+ <button id="startRound" class="gold" style="margin-top:8px">▶ Runde starten</button>
+ <h2 style="margin-top:22px">Gesamtpunktestand bisher</h2><div id="setupScores" class="teams"></div>
+ <button id="showStandings" style="margin-top:12px">Gesamtstand ansehen</button>
+</section>
+
+<section id="gameView" class="hidden">
+ <div class="panel center">
+  <div class="meta"><span id="roundLabel">RUNDE 1</span><span id="questionCounter">FRAGE 1 / 10</span></div>
+  <div class="teams" id="matchScore" style="margin-top:12px"></div>
+  <div style="margin-top:15px"><span class="roundBadge" id="category">KATEGORIE</span></div>
+  <div class="question" id="question"></div>
+  <div id="answer" class="answer hidden"></div>
+  <div class="actions"><button id="reveal" class="gold">Antwort zeigen</button><button id="next" class="primary">Nächste Frage →</button></div>
+  <p id="gameStatus" class="small" aria-live="polite">Antwort aufdecken und dann den Punkt vergeben.</p>
+ </div>
+ <div class="panel">
+  <h2>Wer bekommt den Punkt?</h2>
+  <div id="awardButtons" class="scorebuttons"></div>
+ </div>
+</section>
+
+<section id="roundEndView" class="panel hidden center">
+ <span class="roundBadge" id="endRoundLabel">RUNDE 1 BEENDET</span>
+ <h2 style="margin-top:16px">Rundenergebnis</h2>
+ <div id="roundResult"></div>
+ <p class="small">Die Punkte zählen auch für den Gesamtstand. Für die nächste Runde könnt ihr neue Teams und eine andere Sprache wählen.</p>
+ <button id="nextRound" class="gold">Zur nächsten Runde →</button>
+ <button id="toFinal" class="primary hidden" style="margin-top:10px">Zum Gesamt-Endstand</button>
+</section>
+
+<section id="standingsView" class="panel hidden">
+ <div class="center"><span class="roundBadge">CHRISTMAS QUIZ · FINAL</span><h2 style="margin-top:14px">Gesamtpunktestand</h2></div>
+ <div id="finalScores"></div>
+ <button id="backSetup" class="gold" style="margin-top:16px">Zurück zur Auswahl</button>
+</section>
+<p class="footer">3 Runden · 10 Fragen pro Runde · 100+ Fragen im Pool · Deutsch & English ❤️</p>
 </main>
 <script>
 const Q=[
@@ -149,18 +187,80 @@ const Q=[
 ["Schätzen","Wie viele Minuten hat ein ganzer Tag?","Estimate: How many minutes are in a full day?","1.440","1,440"],
 ["Schätzen","Wie viele Stunden hat ein ganzes Jahr mit 365 Tagen?","Estimate: How many hours are in a 365-day year?","8.760","8,760"],
 ["Schätzen","Wie viele Zentimeter sind ein Meter?","Estimate: How many centimetres are in a metre?","100","100"]];
-let order=[],index=0,scores=[0,0,0,0],history=[],started=false,shown=false;
 const $=id=>document.getElementById(id);
-function setupTeams(){let n=+$("teamCount").value;for(let id of ["teamA","teamB"]){let s=$(id),old=s.value;s.innerHTML="";for(let i=0;i<n;i++){let o=document.createElement("option");o.value=i;o.textContent="Team "+(i+1);s.append(o)}s.value=id==="teamB"?String(Math.min(1,n-1)):"0"}renderScores();renderAwards()}
-function renderScores(){let n=+$("teamCount").value;$("scoreboard").innerHTML="";for(let i=0;i<n;i++){let d=document.createElement("div");d.className="team";d.innerHTML="<strong>Team "+(i+1)+"</strong><div class='score'>"+scores[i]+" Punkte</div>";$("scoreboard").append(d)}}
-function renderAwards(){let n=+$("teamCount").value;$("awardButtons").innerHTML="";for(let i=0;i<n;i++){let b=document.createElement("button");b.textContent="＋ 1 Punkt für Team "+(i+1);b.onclick=()=>{scores[i]++;history.push(i);renderScores();$("status").textContent="Punkt für Team "+(i+1)+"!";};$("awardButtons").append(b)}}
-function showQuestion(){if(!started)return;let q=Q[order[index]];$("counter").textContent="Frage "+(index+1)+" von "+Q.length;$("category").textContent=q[0];$("question").textContent=$("lang").value==="de"?q[1]:q[2];$("answer").textContent=($("lang").value==="de"?"Antwort: ":"Answer: ")+( $("lang").value==="de"?q[3]:q[4]);$("answer").classList.add("hidden");shown=false;$("reveal").disabled=false;$("status").textContent=q[0]==="Schätzen"?"Schätzfrage: Alle Teams nennen oder notieren ihre Schätzung. Nach dem Aufdecken bekommt das Team mit der nächsten Schätzung den Punkt.":"Die Spielleitung liest die Frage laut vor. Die Antwort bleibt verborgen, bis du sie aufdeckst."}
-$("start").onclick=()=>{order=Array.from({length:Q.length},(_,i)=>i);for(let i=order.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}index=0;started=true;showQuestion()};
-$("reveal").onclick=()=>{if(!started){$("status").textContent="Bitte zuerst auf „Quiz starten“ tippen.";return}shown=true;$("answer").classList.remove("hidden");$("reveal").disabled=true};
-$("next").onclick=()=>{if(!started){$("status").textContent="Bitte zuerst auf „Quiz starten“ tippen.";return}index=(index+1)%Q.length;showQuestion()};
-$("undo").onclick=()=>{let i=history.pop();if(i===undefined){$("status").textContent="Es gibt keine Punktevergabe zum Rückgängigmachen.";return}scores[i]=Math.max(0,scores[i]-1);renderScores();$("status").textContent="Letzte Punktevergabe rückgängig gemacht."};
-$("reset").onclick=()=>{scores=[0,0,0,0];history=[];renderScores();$("status").textContent="Punktestand zurückgesetzt."};
-$("teamCount").onchange=()=>{scores=[0,0,0,0];history=[];setupTeams()};
-$("lang").onchange=()=>{if(started)showQuestion()};
-setupTeams();
+let teamCount=4, totals=[0,0,0,0], roundPoints=[0,0,0,0], played=[], round=1, roundQuestions=[], qIndex=0, activeA=0, activeB=1, language="de", revealed=false, roundHistory=[];
+function showView(id){["setupView","gameView","roundEndView","standingsView"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function teamName(i){return "Team "+(i+1)}
+function fillTeamSelects(){
+ teamCount=+$("teamCount").value;
+ ["teamA","teamB"].forEach((id,idx)=>{const s=$(id),old=Number(s.value);s.innerHTML="";for(let i=0;i<teamCount;i++){const o=document.createElement("option");o.value=i;o.textContent=teamName(i);s.append(o)}s.value=String(Math.min(idx,teamCount-1));});
+ if(+$("teamA").value===+$("teamB").value)$("teamB").value=String(teamCount>1?1:0);
+ renderSetupScores();
+}
+function renderSetupScores(){
+ $("setupScores").innerHTML="";
+ for(let i=0;i<teamCount;i++){const d=document.createElement("div");d.className="team";d.innerHTML="<strong>"+teamName(i)+"</strong><div class='score'>"+totals[i]+"</div><span class='small'>Gesamtpunkte</span>";$("setupScores").append(d)}
+}
+function sortedTeams(){return Array.from({length:teamCount},(_,i)=>i).sort((a,b)=>totals[b]-totals[a])}
+function renderStandings(target){
+ $(target).innerHTML="";
+ sortedTeams().forEach((i,pos)=>{const d=document.createElement("div");d.className="teamline";d.innerHTML="<span>"+(pos===0?"🏆 ":"")+(pos+1)+". "+teamName(i)+"</span><strong>"+totals[i]+" Punkte</strong>";$(target).append(d)})
+}
+function startRound(){
+ activeA=+$("teamA").value;activeB=+$("teamB").value;language=$("lang").value;
+ if(activeA===activeB){alert("Bitte zwei unterschiedliche Teams auswählen.");return}
+ if(round>3){showStandings();return}
+ roundPoints=[0,0,0,0];roundHistory=[];qIndex=0;
+ const available=Q.map((_,i)=>i).filter(i=>!played.includes(i));
+ if(available.length<10){alert("Nicht genug neue Fragen im Pool.");return}
+ for(let i=available.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[available[i],available[j]]=[available[j],available[i]]}
+ roundQuestions=available.slice(0,10);played.push(...roundQuestions);
+ $("roundLabel").textContent="RUNDE "+round+" VON 3";
+ showView("gameView");renderMatch();showQuestion();
+}
+function renderMatch(){
+ $("matchScore").innerHTML="";
+ [activeA,activeB].forEach(i=>{const d=document.createElement("div");d.className="team";d.innerHTML="<strong>"+teamName(i)+"</strong><div class='score'>"+roundPoints[i]+"</div><span class='small'>Rundenpunkte</span><div class='small'>Gesamt: "+totals[i]+"</div>";$("matchScore").append(d)});
+ $("awardButtons").innerHTML="";
+ [activeA,activeB].forEach(i=>{const b=document.createElement("button");b.textContent="+1 "+teamName(i);b.onclick=()=>award(i);$("awardButtons").append(b)});
+}
+function showQuestion(){
+ const q=Q[roundQuestions[qIndex]];revealed=false;
+ $("questionCounter").textContent="FRAGE "+(qIndex+1)+" / 10";
+ $("category").textContent=q[0]==="Schätzen"?(language==="de"?"SCHÄTZFRAGE":"ESTIMATION"):q[0].toUpperCase();
+ $("question").textContent=language==="de"?q[1]:q[2];
+ $("answer").textContent=(language==="de"?"Antwort: ":"Answer: ")+(language==="de"?q[3]:q[4]);
+ $("answer").classList.add("hidden");$("reveal").disabled=false;
+ $("gameStatus").textContent=q[0]==="Schätzen"?(language==="de"?"Alle nennen ihre Schätzung. Die nächstliegende Antwort gewinnt.":"Everyone gives an estimate. The closest answer wins."):(language==="de"?"Antwort aufdecken und danach den Punkt an das richtige Team vergeben.":"Reveal the answer, then award the point to the team that got it right.");
+ renderMatch();
+}
+function award(i){
+ if(!revealed){$("gameStatus").textContent=language==="de"?"Bitte zuerst die Antwort aufdecken.":"Reveal the answer first.";return}
+ roundPoints[i]++;totals[i]++;roundHistory.push(i);renderMatch();
+ $("gameStatus").textContent=(language==="de"?"Punkt für ":"Point for ")+teamName(i)+"!";
+}
+function revealAnswer(){revealed=true;$("answer").classList.remove("hidden");$("reveal").disabled=true}
+function nextQuestion(){
+ if(qIndex<9){qIndex++;showQuestion();return}
+ finishRound();
+}
+function finishRound(){
+ $("endRoundLabel").textContent="RUNDE "+round+" BEENDET";
+ const a=roundPoints[activeA],b=roundPoints[activeB];
+ $("roundResult").innerHTML="<div class='teams' style='margin:16px 0'><div class='team'><strong>"+teamName(activeA)+"</strong><div class='bigscore'>"+a+"</div><span class='small'>Rundenpunkte</span></div><div class='team'><strong>"+teamName(activeB)+"</strong><div class='bigscore'>"+b+"</div><span class='small'>Rundenpunkte</span></div></div>"+(a===b?"<h2>Unentschieden! 🤝</h2>": "<h2>🏆 "+teamName(a>b?activeA:activeB)+" gewinnt die Runde!</h2>");
+ $("nextRound").classList.toggle("hidden",round>=3);$("toFinal").classList.toggle("hidden",round<3);
+ round++;renderSetupScores();showView("roundEndView");
+}
+function showStandings(){renderStandings("finalScores");showView("standingsView")}
+$("teamCount").addEventListener("change",()=>{fillTeamSelects()});
+$("teamA").addEventListener("change",()=>{if($("teamA").value===$("teamB").value)$("teamB").value=String((+$("teamA").value+1)%teamCount)});
+$("teamB").addEventListener("change",()=>{if($("teamA").value===$("teamB").value)$("teamA").value=String((+$("teamB").value+1)%teamCount)});
+$("startRound").onclick=startRound;
+$("reveal").onclick=revealAnswer;
+$("next").onclick=nextQuestion;
+$("nextRound").onclick=()=>{renderSetupScores();$("setupRound").textContent="RUNDE "+round+" VON 3";showView("setupView")};
+$("toFinal").onclick=showStandings;
+$("showStandings").onclick=showStandings;
+$("backSetup").onclick=()=>{renderSetupScores();showView("setupView")};
+fillTeamSelects();
 </script></body></html>
