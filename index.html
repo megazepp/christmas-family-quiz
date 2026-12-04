@@ -188,7 +188,7 @@ const Q=[
 ["Schätzen","Wie viele Stunden hat ein ganzes Jahr mit 365 Tagen?","Estimate: How many hours are in a 365-day year?","8.760","8,760"],
 ["Schätzen","Wie viele Zentimeter sind ein Meter?","Estimate: How many centimetres are in a metre?","100","100"]];
 const $=id=>document.getElementById(id);
-let teamCount=4, totals=[0,0,0,0], roundPoints=[0,0,0,0], played=[], round=1, roundQuestions=[], qIndex=0, activeA=0, activeB=1, language="de", revealed=false, roundHistory=[];
+let teamCount=4, totals=[0,0,0,0], roundPoints=[0,0,0,0], played=[], round=1, roundQuestions=[], qIndex=0, activeA=0, activeB=1, language="de", revealed=false, pointAwarded=false, roundHistory=[];
 function showView(id){["setupView","gameView","roundEndView","standingsView"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
 function teamName(i){return "Team "+(i+1)}
 function fillTeamSelects(){
@@ -222,10 +222,10 @@ function renderMatch(){
  $("matchScore").innerHTML="";
  [activeA,activeB].forEach(i=>{const d=document.createElement("div");d.className="team";d.innerHTML="<strong>"+teamName(i)+"</strong><div class='score'>"+roundPoints[i]+"</div><span class='small'>Rundenpunkte</span><div class='small'>Gesamt: "+totals[i]+"</div>";$("matchScore").append(d)});
  $("awardButtons").innerHTML="";
- [activeA,activeB].forEach(i=>{const b=document.createElement("button");b.textContent="+1 "+teamName(i);b.onclick=()=>award(i);$("awardButtons").append(b)});
+ [activeA,activeB].forEach(i=>{const b=document.createElement("button");b.textContent="+1 "+teamName(i);b.disabled=pointAwarded;b.onclick=()=>award(i);$("awardButtons").append(b)});
 }
 function showQuestion(){
- const q=Q[roundQuestions[qIndex]];revealed=false;
+ const q=Q[roundQuestions[qIndex]];revealed=false;pointAwarded=false;
  $("questionCounter").textContent="FRAGE "+(qIndex+1)+" / 10";
  $("category").textContent=q[0]==="Schätzen"?(language==="de"?"SCHÄTZFRAGE":"ESTIMATION"):q[0].toUpperCase();
  $("question").textContent=language==="de"?q[1]:q[2];
