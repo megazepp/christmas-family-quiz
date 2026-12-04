@@ -1659,6 +1659,9 @@ function renderMatch(){
  [activeA,activeB].forEach(i=>{const d=document.createElement("div");d.className="team";d.innerHTML="<strong>"+safeTeamName(i)+"</strong><div class='score'>"+roundPoints[i]+"</div><span class='small'>Rundenpunkte</span><div class='small'>Gesamt: "+totals[i]+"</div>";$("matchScore").append(d)});
  $("awardButtons").innerHTML="";
  [activeA,activeB].forEach(i=>{const b=document.createElement("button");b.textContent="+1 "+teamName(i);b.disabled=pointAwarded;b.onclick=()=>award(i);$("awardButtons").append(b)});
+ if(pointAwarded){
+  const undo=document.createElement("button");undo.textContent="↶ Punkt zurücknehmen";undo.className="gold";undo.style.gridColumn="1 / -1";undo.onclick=undoAward;$("awardButtons").append(undo);
+ }
 }
 function showQuestion(){
  const q=Q[roundQuestions[qIndex]];revealed=false;pointAwarded=false;
@@ -1674,6 +1677,15 @@ function award(i){
  if(!revealed){$("gameStatus").textContent=language==="de"?"Bitte zuerst die Antwort aufdecken.":"Reveal the answer first.";return}
  if(pointAwarded)return;pointAwarded=true;roundPoints[i]++;totals[i]++;roundHistory.push(i);renderMatch();
  $("gameStatus").textContent=(language==="de"?"Punkt für ":"Point for ")+teamName(i)+"!";
+}
+function undoAward(){
+ if(!pointAwarded||roundHistory.length===0)return;
+ const i=roundHistory.pop();
+ roundPoints[i]=Math.max(0,roundPoints[i]-1);
+ totals[i]=Math.max(0,totals[i]-1);
+ pointAwarded=false;
+ renderMatch();
+ $("gameStatus").textContent=language==="de"?"Punkt wurde zurückgenommen. Ihr könnt ihn neu vergeben.":"Point removed. You can award it again.";
 }
 function revealAnswer(){revealed=true;$("answer").classList.remove("hidden");$("reveal").disabled=true}
 function nextQuestion(){
