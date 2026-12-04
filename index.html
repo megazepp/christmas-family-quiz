@@ -32,7 +32,7 @@ button{cursor:pointer;font-weight:700;touch-action:manipulation}.primary{backgro
 <p class="small" id="status" aria-live="polite">Die Spielleitung liest die Frage laut vor. Die Antwort bleibt verborgen, bis du sie aufdeckst.</p></section>
 <section class="panel"><h2>3. Punkte vergeben</h2><p class="small">Nach jeder Frage kannst du dem Team, das richtig geantwortet hat, einen Punkt geben.</p><div class="scorebuttons" id="awardButtons"></div><button id="undo" style="margin-top:10px">Letzte Punktevergabe rückgängig</button></section>
 <div class="actions"><button id="start" class="gold">▶ Quiz starten / neu mischen</button><button id="reset" >Punktestand zurücksetzen</button></div>
-<p class="footer">100 family-friendly questions · Deutsch & English · Made for Christmas together ❤️</p>
+<p class="footer">110+ family-friendly questions, including estimation rounds · Deutsch & English · Made for Christmas together ❤️</p>
 </main>
 <script>
 const Q=[
@@ -44,8 +44,8 @@ const Q=[
 ["Tiere","Wie nennt man ein junges Schaf?","What is a young sheep called?","Lamm","Lamb"],
 ["Alltag","Wie viele Minuten hat eine Stunde?","How many minutes are in an hour?","60","60"],
 ["Natur","Welche Farbe entsteht, wenn man Blau und Gelb mischt?","What color do you get when you mix blue and yellow?","Grün","Green"],
-["Geografie","In welchem Ozean liegen die Malediven?","In which ocean are the Maldives?","Indischer Ozean","Indian Ocean"],
-["Wissenschaft","Welches Gas nehmen Pflanzen hauptsächlich aus der Luft auf?","Which gas do plants mainly absorb from the air?","Kohlenstoffdioxid","Carbon dioxide"],
+["Tiere","Welches Tier sagt „Miau“?","Which animal says “meow”?","Katze","Cat"],
+["Natur","Was brauchen Blumen zum Wachsen?","What do flowers need to grow?","Wasser, Licht und Erde","Water, light and soil"],
 ["Tiere","Wie viele Beine hat eine Spinne?","How many legs does a spider have?","8","8"],
 ["Essen","Welches Gewürz wird aus der Rinde eines Baumes gewonnen?","Which spice is made from tree bark?","Zimt","Cinnamon"],
 ["Geografie","Was ist die Hauptstadt von Japan?","What is the capital of Japan?","Tokio","Tokyo"],
@@ -71,7 +71,7 @@ const Q=[
 ["Essen","Was ist die Hauptzutat von Guacamole?","What is the main ingredient in guacamole?","Avocado","Avocado"],
 ["Sport","Wie viele Spieler hat eine Fußballmannschaft gleichzeitig auf dem Feld?","How many players does one soccer team have on the field?","11","11"],
 ["Wissenschaft","Welcher Stern steht im Zentrum unseres Sonnensystems?","Which star is at the center of our solar system?","Die Sonne","The Sun"],
-["Geografie","Welcher Fluss fließt durch Paris?","Which river flows through Paris?","Die Seine","The Seine"],
+["Geografie","In welcher Stadt steht der Eiffelturm?","In which city is the Eiffel Tower?","Paris","Paris"],
 ["Tiere","Welches Säugetier legt Eier: Schnabeltier oder Delfin?","Which mammal lays eggs: platypus or dolphin?","Schnabeltier","Platypus"],
 ["Alltag","Wie viele Monate haben 31 Tage?","How many months have 31 days?","7","7"],
 ["Natur","Wie nennt man den Lebensraum eines Tieres?","What do we call an animal's natural living place?","Lebensraum / Habitat","Habitat"],
@@ -81,7 +81,7 @@ const Q=[
 ["Tiere","Wie nennt man eine Gruppe von Wölfen?","What is a group of wolves called?","Rudel","Pack"],
 ["Körper","Welche Körperteile benutzt man zum Hören?","Which body parts do we use to hear?","Ohren","Ears"],
 ["Alltag","Wie viele Ecken hat ein Dreieck?","How many corners does a triangle have?","3","3"],
-["Natur","Wie nennt man den Prozess, bei dem Pflanzen Licht nutzen, um Nahrung herzustellen?","What is the process called when plants use light to make food?","Fotosynthese","Photosynthesis"],
+["Natur","Welche Jahreszeit kommt nach dem Sommer?","Which season comes after summer?","Herbst","Autumn / Fall"],
 ["Geografie","Was ist die Hauptstadt von Kanada?","What is the capital of Canada?","Ottawa","Ottawa"],
 ["Tiere","Welches Tier ist bekannt für einen Beutel, in dem es sein Junges trägt?","Which animal is known for carrying its baby in a pouch?","Känguru","Kangaroo"],
 ["Essen","Welches Getränk wird traditionell aus Teeblättern aufgegossen?","Which drink is traditionally brewed from tea leaves?","Tee","Tea"],
@@ -91,17 +91,17 @@ const Q=[
 ["Geografie","In welchem Land befinden sich die Pyramiden von Gizeh?","In which country are the Pyramids of Giza?","Ägypten","Egypt"],
 ["Allgemeinwissen","Wie viele Stunden hat ein Tag?","How many hours are in a day?","24","24"],
 ["Essen","Welches Gemüse bringt einen beim Schneiden oft zum Weinen?","Which vegetable often makes people cry when they cut it?","Zwiebel","Onion"],
-["Wissenschaft","Welches Metall ist bei Raumtemperatur flüssig?","Which metal is liquid at room temperature?","Quecksilber","Mercury"],
+["Essen","Welche Farbe hat eine reife Erdbeere meistens?","What color is a ripe strawberry usually?","Rot","Red"],
 ["Tiere","Welches Tier hat schwarze und weiße Streifen?","Which animal has black and white stripes?","Zebra","Zebra"],
 ["Geografie","Welches Land ist berühmt für die Stadt Rio de Janeiro?","Which country is famous for the city of Rio de Janeiro?","Brasilien","Brazil"],
 ["Natur","Wie nennt man einen jungen Frosch mit Schwanz?","What is a young frog with a tail called?","Kaulquappe","Tadpole"],
 ["Alltag","Wie viele Sekunden hat eine Minute?","How many seconds are in a minute?","60","60"],
 ["Essen","Welches italienische Gericht besteht oft aus Teig, Tomatensauce und Käse?","Which Italian dish often has dough, tomato sauce and cheese?","Pizza","Pizza"],
-["Wissenschaft","Welches natürliche Material ist bekannt dafür, sehr hart zu sein und wird für Schmuck verwendet?","Which natural material is known for being very hard and used in jewellery?","Diamant","Diamond"],
+["Tiere","Welches Tier hat einen langen Rüssel?","Which animal has a long trunk?","Elefant","Elephant"],
 ["Tiere","Wie nennt man das Zuhause eines Löwen?","What is a lion's family group called?","Rudel","Pride"],
 ["Geografie","Welcher Kontinent ist auch ein Land?","Which continent is also a country?","Australien","Australia"],
 ["Natur","Was brauchen die meisten Pflanzen neben Wasser und Licht aus dem Boden?","What do most plants need from the soil besides water and light?","Nährstoffe","Nutrients"],
-["Körper","Wie viele Zähne hat ein Erwachsener normalerweise inklusive Weisheitszähnen?","How many teeth does an adult normally have, including wisdom teeth?","32","32"],
+["Körper","Mit welchem Körperteil riechen wir?","Which body part do we use to smell?","Nase","Nose"],
 ["Alltag","Welcher Wochentag kommt nach Freitag?","Which day comes after Friday?","Samstag","Saturday"],
 ["Tiere","Welches Meerestier hat acht Arme?","Which sea creature has eight arms?","Krake / Oktopus","Octopus"],
 ["Geografie","Wie heißt die Hauptstadt von Australien?","What is the capital of Australia?","Canberra","Canberra"],
@@ -117,8 +117,8 @@ const Q=[
 ["Alltag","Wie viele Buchstaben hat das englische Alphabet?","How many letters are in the English alphabet?","26","26"],
 ["Natur","Wie nennt man die feste äußere Schicht der Erde?","What is the solid outer layer of Earth called?","Erdkruste","Earth's crust"],
 ["Tiere","Welches Tier kann seine Farbe zur Tarnung ändern?","Which animal can change its color for camouflage?","Chamäleon","Chameleon"],
-["Geografie","Welches Gebirge trennt Europa und Asien teilweise?","Which mountain range partly separates Europe and Asia?","Ural","Ural Mountains"],
-["Wissenschaft","Wie heißt die Kraft, die Magnete anzieht oder abstößt?","What is the force associated with magnets attracting or repelling?","Magnetismus","Magnetism"],
+["Geografie","Wie heißt das Land, in dem die Freiheitsstatue steht?","In which country is the Statue of Liberty?","USA","USA"],
+["Alltag","Womit putzt man sich normalerweise die Zähne?","What do people usually use to brush their teeth?","Zahnbürste","Toothbrush"],
 ["Essen","Welches Gewürz ist typisch gelb und wird oft in Curry verwendet?","Which spice is typically yellow and often used in curry?","Kurkuma","Turmeric"],
 ["Natur","Wie nennt man einen sehr langen Zeitraum von 100 Jahren?","What is a period of 100 years called?","Jahrhundert","Century"],
 ["Tiere","Welches Tier schnurrt häufig?","Which animal commonly purrs?","Katze","Cat"],
@@ -132,17 +132,30 @@ const Q=[
 ["Allgemeinwissen","Wie viele Farben hat eine Ampel üblicherweise?","How many colors does a standard traffic light have?","3","3"],
 ["Tiere","Welches Tier ist bekannt dafür, Honig zu produzieren?","Which animal is known for producing honey?","Honigbiene","Honeybee"],
 ["Geografie","Welches Land hat die Städte Madrid und Barcelona?","Which country has the cities Madrid and Barcelona?","Spanien","Spain"],
-["Wissenschaft","Was ist H2O allgemein bekannt als?","What is H2O commonly known as?","Wasser","Water"],
+["Alltag","Was zeigt eine Uhr an?","What does a clock show?","Die Zeit","The time"],
 ["Natur","Wie nennt man die Zeit, in der die Sonne untergeht?","What is the time when the sun goes below the horizon called?","Sonnenuntergang","Sunset"],
 ["Tiere","Welches Tier ist das größte an Land lebende Säugetier?","What is the largest land-living mammal?","Afrikanischer Elefant","African elephant"],
 ["Alltag","Wie viele Monate hat ein Jahr?","How many months are in a year?","12","12"]
+,
+["Schätzen","Wie viele Geschenke werden in diesem Quiz unter einem Weihnachtsbaum versteckt? Schätzt einfach!","Estimate: How many presents might fit under a Christmas tree? Just guess!","Es gibt keine feste Zahl – die Spielleitung legt vorher eine Zahl fest oder entscheidet nach Nähe.","There is no fixed number – the host chooses a target or judges who is closest."],
+["Schätzen","Wie viele Beine haben 5 Rentiere zusammen?","Estimate: How many legs do 5 reindeer have altogether?","20","20"],
+["Schätzen","Wie viele Tage hat der Dezember?","Estimate: How many days are in December?","31","31"],
+["Schätzen","Wie viele Minuten dauert eine halbe Stunde?","Estimate: How many minutes are in half an hour?","30","30"],
+["Schätzen","Wie viele Seiten hat ein normales Buch ungefähr mindestens? Nennt eine Schätzung!","Estimate: How many pages might a short book have? Give a guess!","Das ist offen – die Spielleitung kann z. B. 100 Seiten als Ziel nehmen.","Open-ended – the host can use 100 pages as the target."],
+["Schätzen","Wie viele Kontinente gibt es auf der Erde?","Estimate: How many continents are there on Earth?","7","7"],
+["Schätzen","Wie viele Monate sind es noch von Januar bis Weihnachten?","Estimate: How many months are there from January until Christmas?","11 Monate bis Dezember","11 months until December"],
+["Schätzen","Wie viele Ecken haben zusammen drei Dreiecke?","Estimate: How many corners do three triangles have altogether?","9","9"],
+["Schätzen","Wie viele Streifen hat eine klassische Zebrahaut ungefähr? Schätzt!","Estimate: About how many stripes does a zebra have? Take a guess!","Es gibt keine feste Zahl – je nach Zebra unterschiedlich. Die nächste Schätzung gewinnt.","There is no fixed number – it varies by zebra. Closest guess wins."],
+["Schätzen","Wie viele Stunden hat eine Woche?","Estimate: How many hours are in a week?","168","168"],
+["Schätzen","Wie viele Buchstaben hat das Wort CHRISTMAS?","Estimate: How many letters are in the word CHRISTMAS?","9","9"],
+["Schätzen","Wie viele Tage sind ungefähr ein Jahr?","Estimate: About how many days are in a year?","365","365"]
 ];
 let order=[],index=0,scores=[0,0,0,0],history=[],started=false,shown=false;
 const $=id=>document.getElementById(id);
 function setupTeams(){let n=+$("teamCount").value;for(let id of ["teamA","teamB"]){let s=$(id),old=s.value;s.innerHTML="";for(let i=0;i<n;i++){let o=document.createElement("option");o.value=i;o.textContent="Team "+(i+1);s.append(o)}s.value=id==="teamB"?String(Math.min(1,n-1)):"0"}renderScores();renderAwards()}
 function renderScores(){let n=+$("teamCount").value;$("scoreboard").innerHTML="";for(let i=0;i<n;i++){let d=document.createElement("div");d.className="team";d.innerHTML="<strong>Team "+(i+1)+"</strong><div class='score'>"+scores[i]+" Punkte</div>";$("scoreboard").append(d)}}
 function renderAwards(){let n=+$("teamCount").value;$("awardButtons").innerHTML="";for(let i=0;i<n;i++){let b=document.createElement("button");b.textContent="＋ 1 Punkt für Team "+(i+1);b.onclick=()=>{scores[i]++;history.push(i);renderScores();$("status").textContent="Punkt für Team "+(i+1)+"!";};$("awardButtons").append(b)}}
-function showQuestion(){if(!started)return;let q=Q[order[index]];$("counter").textContent="Frage "+(index+1)+" von "+Q.length;$("category").textContent=q[0];$("question").textContent=$("lang").value==="de"?q[1]:q[2];$("answer").textContent=($("lang").value==="de"?"Antwort: ":"Answer: ")+( $("lang").value==="de"?q[3]:q[4]);$("answer").classList.add("hidden");shown=false;$("reveal").disabled=false;$("status").textContent="Die Spielleitung liest die Frage laut vor. Die Antwort bleibt verborgen, bis du sie aufdeckst."}
+function showQuestion(){if(!started)return;let q=Q[order[index]];$("counter").textContent="Frage "+(index+1)+" von "+Q.length;$("category").textContent=q[0];$("question").textContent=$("lang").value==="de"?q[1]:q[2];$("answer").textContent=($("lang").value==="de"?"Antwort: ":"Answer: ")+( $("lang").value==="de"?q[3]:q[4]);$("answer").classList.add("hidden");shown=false;$("reveal").disabled=false;$("status").textContent=q[0]==="Schätzen"?"Schätzfrage: Alle Teams nennen oder notieren ihre Schätzung. Nach dem Aufdecken bekommt das Team mit der nächsten Schätzung den Punkt.":"Die Spielleitung liest die Frage laut vor. Die Antwort bleibt verborgen, bis du sie aufdeckst."}
 $("start").onclick=()=>{order=Array.from({length:Q.length},(_,i)=>i);for(let i=order.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}index=0;started=true;showQuestion()};
 $("reveal").onclick=()=>{if(!started){$("status").textContent="Bitte zuerst auf „Quiz starten“ tippen.";return}shown=true;$("answer").classList.remove("hidden");$("reveal").disabled=true};
 $("next").onclick=()=>{if(!started){$("status").textContent="Bitte zuerst auf „Quiz starten“ tippen.";return}index=(index+1)%Q.length;showQuestion()};
