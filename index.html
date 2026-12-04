@@ -10,7 +10,7 @@ main{max-width:760px;margin:auto;padding:16px 14px 40px}.top{text-align:center;p
 .panel{background:rgba(25,59,49,.97);border:1px solid #47705d;border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 12px 30px #0003}
 h2{font-size:19px;margin:0 0 14px;color:var(--gold)}label{display:block;color:var(--muted);font-size:14px;margin-bottom:6px}
 select,button{font:inherit;border-radius:13px;border:1px solid #668474;padding:13px;background:#102b24;color:var(--cream);width:100%;min-height:48px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.nameGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.nameField input{width:100%;font:inherit;border-radius:13px;border:1px solid #668474;padding:12px;background:#102b24;color:var(--cream);min-height:48px}
 .team{background:#102b24;border-radius:14px;padding:12px;border:1px solid #426653}.team strong{display:block}.score{font-size:27px;color:var(--gold);font-weight:850;margin-top:3px}
 button{cursor:pointer;font-weight:700;touch-action:manipulation}.primary{background:var(--red);border-color:#d66b6d}.gold{background:var(--gold);color:#182a20;border-color:var(--gold)}button:disabled{opacity:.45}
 .question{font-size:clamp(23px,5.7vw,32px);line-height:1.28;font-weight:800;margin:16px 0 22px;min-height:90px}
@@ -30,10 +30,8 @@ button{cursor:pointer;font-weight:700;touch-action:manipulation}.primary{backgro
   <div><label for="teamCount">Anzahl Teams</label><select id="teamCount"><option value="2">2 Teams</option><option value="3">3 Teams</option><option value="4" selected>4 Teams</option></select></div>
   <div><label for="lang">Sprache / Language</label><select id="lang"><option value="de">Deutsch</option><option value="en">English</option></select></div>
  </div>
- <div class="row hidden" style="margin-top:12px">
-  <div><label for="teamA">Team A</label><select id="teamA"></select></div>
-  <div><label for="teamB">Team B</label><select id="teamB"></select></div>
- </div>
+ <div style="margin-top:14px"><label>Teamnamen / Team names</label><div id="teamNameInputs" class="nameGrid"></div></div>
+ <div class="row hidden"><div><select id="teamA"></select></div><div><select id="teamB"></select></div></div>
  <p class="small">Jedes Team spielt gegen jedes andere Team genau einmal. Jedes Duell hat 10 Fragen. Bei 4 Teams sind das 6 Duelle – also 3 Duelle pro Team.</p>
  <div id="nextMatch" class="teamline" style="margin:12px 0;font-weight:800"></div><button id="startRound" class="gold" style="margin-top:8px">▶ Duell starten</button>
  <h2 style="margin-top:22px">Gesamtpunktestand bisher</h2><div id="setupScores" class="teams"></div>
@@ -188,9 +186,11 @@ const Q=[
 ["Schätzen","Wie viele Stunden hat ein ganzes Jahr mit 365 Tagen?","Estimate: How many hours are in a 365-day year?","8.760","8,760"],
 ["Schätzen","Wie viele Zentimeter sind ein Meter?","Estimate: How many centimetres are in a metre?","100","100"]];
 const $=id=>document.getElementById(id);
-let teamCount=4, totals=[0,0,0,0], roundPoints=[0,0,0,0], played=[], round=1, roundQuestions=[], qIndex=0, activeA=0, activeB=1, language="de", revealed=false, pointAwarded=false, roundHistory=[], schedule=[], matchIndex=0;
+let teamNames=["Team 1","Team 2","Team 3","Team 4"], teamCount=4, totals=[0,0,0,0], roundPoints=[0,0,0,0], played=[], round=1, roundQuestions=[], qIndex=0, activeA=0, activeB=1, language="de", revealed=false, pointAwarded=false, roundHistory=[], schedule=[], matchIndex=0;
 function showView(id){["setupView","gameView","roundEndView","standingsView"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
-function teamName(i){return "Team "+(i+1)}
+function teamName(i){return teamNames[i]||("Team "+(i+1))}
+function safeTeamName(i){return teamName(i).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
+function renderTeamNameInputs(){const box=$("teamNameInputs");box.innerHTML="";for(let i=0;i<teamCount;i++){const wrap=document.createElement("div");wrap.className="nameField";const label=document.createElement("label");label.textContent="Team "+(i+1);const input=document.createElement("input");input.type="text";input.maxLength=24;input.value=teamName(i);input.setAttribute("aria-label","Name für Team "+(i+1));input.addEventListener("input",()=>{teamNames[i]=input.value.trim()||("Team "+(i+1));renderSetupScores();renderNextMatch()});wrap.append(label,input);box.append(wrap)}}
 function makeSchedule(){schedule=[];for(let a=0;a<teamCount;a++)for(let b=a+1;b<teamCount;b++)schedule.push([a,b]);matchIndex=0;played=[];totals=[0,0,0,0];renderSetupScores();renderNextMatch()}
 function renderNextMatch(){const done=matchIndex>=schedule.length;$("nextMatch").textContent=done?"Alle Duelle abgeschlossen!":teamName(schedule[matchIndex][0])+" gegen "+teamName(schedule[matchIndex][1])+" · Duell "+(matchIndex+1)+" von "+schedule.length;$("startRound").disabled=done;$("setupRound").textContent=done?"TURNIER BEENDET":"DUELL "+(matchIndex+1)+" / "+schedule.length;$("toFinal").classList.toggle("hidden",!done)}
 function fillTeamSelects(){
@@ -201,12 +201,12 @@ function fillTeamSelects(){
 }
 function renderSetupScores(){
  $("setupScores").innerHTML="";
- for(let i=0;i<teamCount;i++){const d=document.createElement("div");d.className="team";d.innerHTML="<strong>"+teamName(i)+"</strong><div class='score'>"+totals[i]+"</div><span class='small'>Gesamtpunkte</span>";$("setupScores").append(d)}
+ for(let i=0;i<teamCount;i++){const d=document.createElement("div");d.className="team";d.innerHTML="<strong>"+safeTeamName(i)+"</strong><div class='score'>"+totals[i]+"</div><span class='small'>Gesamtpunkte</span>";$("setupScores").append(d)}
 }
 function sortedTeams(){return Array.from({length:teamCount},(_,i)=>i).sort((a,b)=>totals[b]-totals[a])}
 function renderStandings(target){
  $(target).innerHTML="";
- sortedTeams().forEach((i,pos)=>{const d=document.createElement("div");d.className="teamline";d.innerHTML="<span>"+(pos===0?"🏆 ":"")+(pos+1)+". "+teamName(i)+"</span><strong>"+totals[i]+" Punkte</strong>";$(target).append(d)})
+ sortedTeams().forEach((i,pos)=>{const d=document.createElement("div");d.className="teamline";d.innerHTML="<span>"+(pos===0?"🏆 ":"")+(pos+1)+". "+safeTeamName(i)+"</span><strong>"+totals[i]+" Punkte</strong>";$(target).append(d)})
 }
 function startRound(){
  if(matchIndex>=schedule.length){showStandings();return}
@@ -221,7 +221,7 @@ function startRound(){
 }
 function renderMatch(){
  $("matchScore").innerHTML="";
- [activeA,activeB].forEach(i=>{const d=document.createElement("div");d.className="team";d.innerHTML="<strong>"+teamName(i)+"</strong><div class='score'>"+roundPoints[i]+"</div><span class='small'>Rundenpunkte</span><div class='small'>Gesamt: "+totals[i]+"</div>";$("matchScore").append(d)});
+ [activeA,activeB].forEach(i=>{const d=document.createElement("div");d.className="team";d.innerHTML="<strong>"+safeTeamName(i)+"</strong><div class='score'>"+roundPoints[i]+"</div><span class='small'>Rundenpunkte</span><div class='small'>Gesamt: "+totals[i]+"</div>";$("matchScore").append(d)});
  $("awardButtons").innerHTML="";
  [activeA,activeB].forEach(i=>{const b=document.createElement("button");b.textContent="+1 "+teamName(i);b.disabled=pointAwarded;b.onclick=()=>award(i);$("awardButtons").append(b)});
 }
@@ -253,7 +253,7 @@ function finishRound(){
  renderSetupScores();renderNextMatch();showView("roundEndView");
 }
 function showStandings(){renderStandings("finalScores");showView("standingsView")}
-$("teamCount").addEventListener("change",()=>{fillTeamSelects();makeSchedule()});
+$("teamCount").addEventListener("change",()=>{fillTeamSelects();renderTeamNameInputs();makeSchedule()});
 $("teamA").addEventListener("change",()=>{if($("teamA").value===$("teamB").value)$("teamB").value=String((+$("teamA").value+1)%teamCount)});
 $("teamB").addEventListener("change",()=>{if($("teamA").value===$("teamB").value)$("teamA").value=String((+$("teamB").value+1)%teamCount)});
 $("startRound").onclick=startRound;
@@ -263,5 +263,5 @@ $("nextRound").onclick=()=>{renderSetupScores();renderNextMatch();showView("setu
 $("toFinal").onclick=showStandings;
 $("showStandings").onclick=showStandings;
 $("backSetup").onclick=()=>{renderSetupScores();showView("setupView")};
-fillTeamSelects();makeSchedule();
+fillTeamSelects();renderTeamNameInputs();makeSchedule();
 </script></body></html>
