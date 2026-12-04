@@ -47,6 +47,7 @@ button{cursor:pointer;font-weight:700;touch-action:manipulation}.primary{backgro
   <div id="answer" class="answer hidden"></div>
   <div class="actions"><button id="reveal" class="gold">Antwort zeigen</button><button id="next" class="primary">Nächste Frage →</button></div>
   <p id="gameStatus" class="small" aria-live="polite">Antwort aufdecken und dann den Punkt vergeben.</p>
+  <button id="musicToggle" type="button" style="margin-top:8px">♫ Quizmusik: An</button>
  </div>
  <div class="panel">
   <h2>Wer bekommt den Punkt?</h2>
@@ -438,6 +439,10 @@ const Q=[
 ];
 const $=id=>document.getElementById(id);
 document.getElementById("questionPoolCount").textContent=Q.length;
+let audioCtx=null,musicTimer=null,musicStep=0,musicEnabled=true;
+function playTone(freq,duration,volume,type="sine"){if(!audioCtx||!musicEnabled)return;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type=type;osc.frequency.value=freq;gain.gain.setValueAtTime(0.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(volume,audioCtx.currentTime+0.025);gain.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+duration);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+duration+0.04)}
+function startMusic(){if(!musicEnabled)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;try{audioCtx=audioCtx||new AC();audioCtx.resume();if(musicTimer)clearInterval(musicTimer);musicStep=0;const melody=[659.25,783.99,880,783.99,698.46,587.33,523.25,587.33,659.25,783.99,987.77,880,783.99,698.46,587.33,523.25];const bass=[130.81,174.61,146.83,196];const tick=()=>{const n=musicStep%melody.length;playTone(melody[n],0.22,0.035,"triangle");if(musicStep%4===0)playTone(bass[(musicStep/4)%bass.length],0.72,0.045,"sine");musicStep++};tick();musicTimer=setInterval(tick,290)}catch(e){console.warn("Quizmusik konnte nicht gestartet werden",e)}}
+function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}}
 let teamNames=["Team 1","Team 2","Team 3","Team 4"], teamCount=4, totals=[0,0,0,0], roundPoints=[0,0,0,0], played=[], round=1, roundQuestions=[], qIndex=0, activeA=0, activeB=1, language="de", revealed=false, pointAwarded=false, roundHistory=[], schedule=[], matchIndex=0;
 function showView(id){["setupView","gameView","roundEndView","standingsView"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
 function teamName(i){return teamNames[i]||("Team "+(i+1))}
@@ -469,7 +474,7 @@ function startRound(){
  for(let i=available.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[available[i],available[j]]=[available[j],available[i]]}
  roundQuestions=available.slice(0,10);played.push(...roundQuestions);
  $("roundLabel").textContent="DUELL "+(matchIndex+1)+" / "+schedule.length+" · "+teamName(activeA)+" GEGEN "+teamName(activeB);
- showView("gameView");renderMatch();showQuestion();
+ showView("gameView");renderMatch();showQuestion();startMusic();
 }
 function renderMatch(){
  $("matchScore").innerHTML="";
@@ -498,6 +503,7 @@ function nextQuestion(){
  finishRound();
 }
 function finishRound(){
+ stopMusic();
  $("endRoundLabel").textContent="DUELL "+(matchIndex+1)+" BEENDET";
  const a=roundPoints[activeA],b=roundPoints[activeB];
  $("roundResult").innerHTML="<div class='teams' style='margin:16px 0'><div class='team'><strong>"+teamName(activeA)+"</strong><div class='bigscore'>"+a+"</div><span class='small'>Rundenpunkte</span></div><div class='team'><strong>"+teamName(activeB)+"</strong><div class='bigscore'>"+b+"</div><span class='small'>Rundenpunkte</span></div></div>"+(a===b?"<h2>Unentschieden! 🤝</h2>": "<h2>🏆 "+safeTeamName(a>b?activeA:activeB)+" gewinnt die Runde!</h2>");
@@ -509,6 +515,7 @@ $("teamCount").addEventListener("change",()=>{fillTeamSelects();renderTeamNameIn
 $("teamA").addEventListener("change",()=>{if($("teamA").value===$("teamB").value)$("teamB").value=String((+$("teamA").value+1)%teamCount)});
 $("teamB").addEventListener("change",()=>{if($("teamA").value===$("teamB").value)$("teamA").value=String((+$("teamB").value+1)%teamCount)});
 $("startRound").onclick=startRound;
+$("musicToggle").onclick=()=>{musicEnabled=!musicEnabled;if(musicEnabled){$("musicToggle").textContent="♫ Quizmusik: An";if(!$("gameView").classList.contains("hidden"))startMusic()}else{$("musicToggle").textContent="♫ Quizmusik: Aus";stopMusic()}};
 $("reveal").onclick=revealAnswer;
 $("next").onclick=nextQuestion;
 $("nextRound").onclick=()=>{renderSetupScores();renderNextMatch();showView("setupView")};
