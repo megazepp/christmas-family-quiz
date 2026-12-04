@@ -47,7 +47,7 @@ button{cursor:pointer;font-weight:700;touch-action:manipulation}.primary{backgro
   <div id="answer" class="answer hidden"></div>
   <div class="actions"><button id="reveal" class="gold">Antwort zeigen</button><button id="next" class="primary">Nächste Frage →</button></div>
   <p id="gameStatus" class="small" aria-live="polite">Antwort aufdecken und dann den Punkt vergeben.</p>
-  <button id="musicToggle" type="button" style="margin-top:8px">♫ Quizmusik: An</button>
+  <audio id="quizAudio" src="https://megazepp.github.io/christmas-family-quiz/quizmusic.mp3" preload="auto" loop controls style="display:block;width:100%;margin-top:10px"></audio><button id="musicToggle" type="button" style="margin-top:8px">♫ Quizmusik: An</button>
  </div>
  <div class="panel">
   <h2>Wer bekommt den Punkt?</h2>
@@ -440,10 +440,9 @@ const Q=[
 const $=id=>document.getElementById(id);
 document.getElementById("questionPoolCount").textContent=Q.length;
 let musicEnabled=true;
-const quizAudio=new Audio("quizmusic.mp3");
-quizAudio.loop=true;
+const quizAudio=$("quizAudio");
 quizAudio.volume=0.35;
-function startMusic(){if(!musicEnabled)return;quizAudio.play().catch(e=>console.warn("Quizmusik konnte nicht gestartet werden",e))}
+function startMusic(){if(!musicEnabled)return;quizAudio.play().catch(e=>{console.warn("Quizmusik konnte nicht gestartet werden",e);$("gameStatus").textContent="Musik bitte über den Player unten manuell starten."})}
 function stopMusic(){quizAudio.pause();quizAudio.currentTime=0}
 let teamNames=["Team 1","Team 2","Team 3","Team 4"], teamCount=4, totals=[0,0,0,0], roundPoints=[0,0,0,0], played=[], round=1, roundQuestions=[], qIndex=0, activeA=0, activeB=1, language="de", revealed=false, pointAwarded=false, roundHistory=[], schedule=[], matchIndex=0;
 function showView(id){["setupView","gameView","roundEndView","standingsView"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
