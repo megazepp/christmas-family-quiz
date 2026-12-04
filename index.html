@@ -1618,18 +1618,28 @@ const Q=[
 const $=id=>document.getElementById(id);
 const FIREBASE_CONFIG={apiKey:"AIzaSyB9U8kJVgkCLiXR4jOxRy9IZullZd1mO0M",authDomain:"family-christmas-quiz.firebaseapp.com",databaseURL:"https://family-christmas-quiz-default-rtdb.europe-west1.firebasedatabase.app",projectId:"family-christmas-quiz",storageBucket:"family-christmas-quiz.firebasestorage.app",messagingSenderId:"875422988125",appId:"1:875422988125:web:56f5c043935c538d225ab4"};
 const DISPLAY_MODE=new URLSearchParams(location.search).get("display")==="1";
+const QUESTION_MODE=new URLSearchParams(location.search).get("question")==="1";
+const ANY_DISPLAY_MODE=DISPLAY_MODE||QUESTION_MODE;
 let liveRef=null,liveReady=Promise.resolve(false);
 try{
  if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
  const auth=firebase.auth(),db=firebase.database();
  liveRef=db.ref("games/family-christmas-quiz");
- liveReady=auth.signInAnonymously().then(()=>true).catch(err=>{console.error(err);if(DISPLAY_MODE)$("displaySubtitle").textContent="Anmeldung fehlgeschlagen – bitte neu laden.";return false});
- if(DISPLAY_MODE){document.querySelector("main").style.display="none";$("displayView").style.display="block";liveReady.then(ok=>{if(ok)liveRef.on("value",snap=>renderDisplay(snap.val()))})}
-}catch(err){console.error(err);if(DISPLAY_MODE){document.querySelector("main").style.display="none";$("displayView").style.display="block";$("displaySubtitle").textContent="Firebase-Verbindung fehlgeschlagen."}}
+ liveReady=auth.signInAnonymously().then(()=>true).catch(err=>{console.error(err);if(ANY_DISPLAY_MODE)$("displaySubtitle").textContent="Anmeldung fehlgeschlagen – bitte neu laden.";return false});
+ if(ANY_DISPLAY_MODE){document.querySelector("main").style.display="none";$("displayView").style.display="block";liveReady.then(ok=>{if(ok)liveRef.on("value",snap=>renderDisplay(snap.val()))})}
+}catch(err){console.error(err);if(ANY_DISPLAY_MODE){document.querySelector("main").style.display="none";$("displayView").style.display="block";$("displaySubtitle").textContent="Firebase-Verbindung fehlgeschlagen."}}
 function escapeDisplay(v){return String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
 function renderDisplay(data){
  if(!data){$("displaySubtitle").textContent="Warte auf den Spielstand des Quiz …";return}
- const names=data.teamNames||[],phase=data.phase||"between",ids=phase==="game"?[data.activeA,data.activeB]:Array.from({length:data.teamCount||4},(_,i)=>i);
+ const names=data.teamNames||[],phase=data.phase||"between";
+ if(QUESTION_MODE){
+  $("displaySubtitle").textContent=phase==="game"?"AKTUELLE FRAGE · "+(data.questionNumber||""):"Warte auf die nächste Frage …";
+  $("displayScores").style.display="block";
+  $("displayScores").style.maxWidth="1500px";
+  $("displayScores").innerHTML=phase==="game"?"<div style='min-height:48vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:3vh 2vw'><div style='font-size:clamp(18px,3vw,34px);letter-spacing:.12em;color:#f2c66d;font-weight:800;margin-bottom:4vh'>"+escapeDisplay(data.questionCategory||"")+"</div><div style='font-size:clamp(38px,7.5vw,100px);line-height:1.2;font-weight:900;color:#fff8e9;max-width:1400px'>"+escapeDisplay(data.questionText||"")+"</div></div>":"<div style='text-align:center;font-size:clamp(28px,5vw,56px);font-weight:800;padding:12vh 2vw'>🎄 Gleich geht’s weiter! 🎄</div>";
+  return;
+ }
+ const ids=phase==="game"?[data.activeA,data.activeB]:Array.from({length:data.teamCount||4},(_,i)=>i);
  if(phase==="game")$("displaySubtitle").textContent="AKTUELLES DUELL · "+(data.matchLabel||"");
  else $("displaySubtitle").textContent="GESAMTPUNKTSTAND · Zwischen den Duellen";
  if(phase!=="game")ids.sort((a,b)=>(data.totals[b]||0)-(data.totals[a]||0));
@@ -1637,7 +1647,7 @@ function renderDisplay(data){
 }
 function publishLive(phase){
  if(DISPLAY_MODE||!liveRef)return;
- liveReady.then(ok=>{if(ok)liveRef.set({phase,teamNames,teamCount,totals,roundPoints,activeA,activeB,matchIndex,matchLabel:teamName(activeA)+" gegen "+teamName(activeB),updatedAt:Date.now()}).catch(console.error)});
+ liveReady.then(ok=>{if(ok){const q=phase==="game"&&roundQuestions.length?Q[roundQuestions[qIndex]]:null;liveRef.set({phase,teamNames,teamCount,totals,roundPoints,activeA,activeB,matchIndex,matchLabel:teamName(activeA)+" gegen "+teamName(activeB),questionNumber:q?qIndex+1:null,questionCategory:q?q[0]:null,questionText:q?(language==="de"?q[1]:q[2]):null,language,updatedAt:Date.now()}).catch(console.error)}});
 }
 document.getElementById("questionPoolCount").textContent=Q.length;
 let musicEnabled=true;
