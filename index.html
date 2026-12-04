@@ -24,18 +24,18 @@ button{cursor:pointer;font-weight:700;touch-action:manipulation}.primary{backgro
 <header class="top"><div class="tree">🎄 ✨ 🎄</div><h1>Christmas Family Quiz</h1><p>Die große Familien-Quizshow · The family game show</p></header>
 
 <section id="setupView" class="panel">
- <div class="center"><span class="roundBadge" id="setupRound">RUNDE 1 VON 3</span></div>
- <h2 style="margin-top:14px">Wer tritt gegeneinander an?</h2>
+ <div class="center"><span class="roundBadge" id="setupRound">DUELL 1</span></div>
+ <h2 style="margin-top:14px">Turnierplan – nächstes Duell</h2>
  <div class="row">
   <div><label for="teamCount">Anzahl Teams</label><select id="teamCount"><option value="2">2 Teams</option><option value="3">3 Teams</option><option value="4" selected>4 Teams</option></select></div>
   <div><label for="lang">Sprache / Language</label><select id="lang"><option value="de">Deutsch</option><option value="en">English</option></select></div>
  </div>
- <div class="row" style="margin-top:12px">
+ <div class="row hidden" style="margin-top:12px">
   <div><label for="teamA">Team A</label><select id="teamA"></select></div>
   <div><label for="teamB">Team B</label><select id="teamB"></select></div>
  </div>
- <p class="small">Jede Runde hat 10 Fragen. Insgesamt gibt es 3 Runden. Bereits gespielte Fragen kommen nicht noch einmal dran.</p>
- <button id="startRound" class="gold" style="margin-top:8px">▶ Runde starten</button>
+ <p class="small">Jedes Team spielt gegen jedes andere Team genau einmal. Jedes Duell hat 10 Fragen. Bei 4 Teams sind das 6 Duelle – also 3 Duelle pro Team.</p>
+ <div id="nextMatch" class="teamline" style="margin:12px 0;font-weight:800"></div><button id="startRound" class="gold" style="margin-top:8px">▶ Duell starten</button>
  <h2 style="margin-top:22px">Gesamtpunktestand bisher</h2><div id="setupScores" class="teams"></div>
  <button id="showStandings" style="margin-top:12px">Gesamtstand ansehen</button>
 </section>
@@ -188,9 +188,11 @@ const Q=[
 ["Schätzen","Wie viele Stunden hat ein ganzes Jahr mit 365 Tagen?","Estimate: How many hours are in a 365-day year?","8.760","8,760"],
 ["Schätzen","Wie viele Zentimeter sind ein Meter?","Estimate: How many centimetres are in a metre?","100","100"]];
 const $=id=>document.getElementById(id);
-let teamCount=4, totals=[0,0,0,0], roundPoints=[0,0,0,0], played=[], round=1, roundQuestions=[], qIndex=0, activeA=0, activeB=1, language="de", revealed=false, pointAwarded=false, roundHistory=[];
+let teamCount=4, totals=[0,0,0,0], roundPoints=[0,0,0,0], played=[], round=1, roundQuestions=[], qIndex=0, activeA=0, activeB=1, language="de", revealed=false, pointAwarded=false, roundHistory=[], schedule=[], matchIndex=0;
 function showView(id){["setupView","gameView","roundEndView","standingsView"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
 function teamName(i){return "Team "+(i+1)}
+function makeSchedule(){schedule=[];for(let a=0;a<teamCount;a++)for(let b=a+1;b<teamCount;b++)schedule.push([a,b]);matchIndex=0;played=[];totals=[0,0,0,0];renderSetupScores();renderNextMatch()}
+function renderNextMatch(){const done=matchIndex>=schedule.length;$("nextMatch").textContent=done?"Alle Duelle abgeschlossen!":teamName(schedule[matchIndex][0])+" gegen "+teamName(schedule[matchIndex][1])+" · Duell "+(matchIndex+1)+" von "+schedule.length;$("startRound").disabled=done;$("setupRound").textContent=done?"TURNIER BEENDET":"DUELL "+(matchIndex+1)+" / "+schedule.length;$("toFinal").classList.toggle("hidden",!done)}
 function fillTeamSelects(){
  teamCount=+$("teamCount").value;
  ["teamA","teamB"].forEach((id,idx)=>{const s=$(id),old=Number(s.value);s.innerHTML="";for(let i=0;i<teamCount;i++){const o=document.createElement("option");o.value=i;o.textContent=teamName(i);s.append(o)}s.value=String(Math.min(idx,teamCount-1));});
@@ -207,15 +209,14 @@ function renderStandings(target){
  sortedTeams().forEach((i,pos)=>{const d=document.createElement("div");d.className="teamline";d.innerHTML="<span>"+(pos===0?"🏆 ":"")+(pos+1)+". "+teamName(i)+"</span><strong>"+totals[i]+" Punkte</strong>";$(target).append(d)})
 }
 function startRound(){
- activeA=+$("teamA").value;activeB=+$("teamB").value;language=$("lang").value;
- if(activeA===activeB){alert("Bitte zwei unterschiedliche Teams auswählen.");return}
- if(round>3){showStandings();return}
+ if(matchIndex>=schedule.length){showStandings();return}
+ [activeA,activeB]=schedule[matchIndex];language=$("lang").value;
  roundPoints=[0,0,0,0];roundHistory=[];qIndex=0;
  const available=Q.map((_,i)=>i).filter(i=>!played.includes(i));
  if(available.length<10){alert("Nicht genug neue Fragen im Pool.");return}
  for(let i=available.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[available[i],available[j]]=[available[j],available[i]]}
  roundQuestions=available.slice(0,10);played.push(...roundQuestions);
- $("roundLabel").textContent="RUNDE "+round+" VON 3";
+ $("roundLabel").textContent="DUELL "+(matchIndex+1)+" / "+schedule.length+" · "+teamName(activeA)+" GEGEN "+teamName(activeB);
  showView("gameView");renderMatch();showQuestion();
 }
 function renderMatch(){
@@ -236,7 +237,7 @@ function showQuestion(){
 }
 function award(i){
  if(!revealed){$("gameStatus").textContent=language==="de"?"Bitte zuerst die Antwort aufdecken.":"Reveal the answer first.";return}
- roundPoints[i]++;totals[i]++;roundHistory.push(i);renderMatch();
+ if(pointAwarded)return;pointAwarded=true;roundPoints[i]++;totals[i]++;roundHistory.push(i);renderMatch();
  $("gameStatus").textContent=(language==="de"?"Punkt für ":"Point for ")+teamName(i)+"!";
 }
 function revealAnswer(){revealed=true;$("answer").classList.remove("hidden");$("reveal").disabled=true}
@@ -245,22 +246,22 @@ function nextQuestion(){
  finishRound();
 }
 function finishRound(){
- $("endRoundLabel").textContent="RUNDE "+round+" BEENDET";
+ $("endRoundLabel").textContent="DUELL "+(matchIndex+1)+" BEENDET";
  const a=roundPoints[activeA],b=roundPoints[activeB];
  $("roundResult").innerHTML="<div class='teams' style='margin:16px 0'><div class='team'><strong>"+teamName(activeA)+"</strong><div class='bigscore'>"+a+"</div><span class='small'>Rundenpunkte</span></div><div class='team'><strong>"+teamName(activeB)+"</strong><div class='bigscore'>"+b+"</div><span class='small'>Rundenpunkte</span></div></div>"+(a===b?"<h2>Unentschieden! 🤝</h2>": "<h2>🏆 "+teamName(a>b?activeA:activeB)+" gewinnt die Runde!</h2>");
- $("nextRound").classList.toggle("hidden",round>=3);$("toFinal").classList.toggle("hidden",round<3);
- round++;renderSetupScores();showView("roundEndView");
+ matchIndex++;$("nextRound").classList.toggle("hidden",matchIndex>=schedule.length);$("toFinal").classList.toggle("hidden",matchIndex<schedule.length);
+ renderSetupScores();renderNextMatch();showView("roundEndView");
 }
 function showStandings(){renderStandings("finalScores");showView("standingsView")}
-$("teamCount").addEventListener("change",()=>{fillTeamSelects()});
+$("teamCount").addEventListener("change",()=>{fillTeamSelects();makeSchedule()});
 $("teamA").addEventListener("change",()=>{if($("teamA").value===$("teamB").value)$("teamB").value=String((+$("teamA").value+1)%teamCount)});
 $("teamB").addEventListener("change",()=>{if($("teamA").value===$("teamB").value)$("teamA").value=String((+$("teamB").value+1)%teamCount)});
 $("startRound").onclick=startRound;
 $("reveal").onclick=revealAnswer;
 $("next").onclick=nextQuestion;
-$("nextRound").onclick=()=>{renderSetupScores();$("setupRound").textContent="RUNDE "+round+" VON 3";showView("setupView")};
+$("nextRound").onclick=()=>{renderSetupScores();renderNextMatch();showView("setupView")};
 $("toFinal").onclick=showStandings;
 $("showStandings").onclick=showStandings;
 $("backSetup").onclick=()=>{renderSetupScores();showView("setupView")};
-fillTeamSelects();
+fillTeamSelects();makeSchedule();
 </script></body></html>
