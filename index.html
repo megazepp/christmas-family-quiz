@@ -248,7 +248,7 @@ function nextQuestion(){
 function finishRound(){
  $("endRoundLabel").textContent="DUELL "+(matchIndex+1)+" BEENDET";
  const a=roundPoints[activeA],b=roundPoints[activeB];
- $("roundResult").innerHTML="<div class='teams' style='margin:16px 0'><div class='team'><strong>"+teamName(activeA)+"</strong><div class='bigscore'>"+a+"</div><span class='small'>Rundenpunkte</span></div><div class='team'><strong>"+teamName(activeB)+"</strong><div class='bigscore'>"+b+"</div><span class='small'>Rundenpunkte</span></div></div>"+(a===b?"<h2>Unentschieden! 🤝</h2>": "<h2>🏆 "+teamName(a>b?activeA:activeB)+" gewinnt die Runde!</h2>");
+ $("roundResult").innerHTML="<div class='teams' style='margin:16px 0'><div class='team'><strong>"+teamName(activeA)+"</strong><div class='bigscore'>"+a+"</div><span class='small'>Rundenpunkte</span></div><div class='team'><strong>"+teamName(activeB)+"</strong><div class='bigscore'>"+b+"</div><span class='small'>Rundenpunkte</span></div></div>"+(a===b?"<h2>Unentschieden! 🤝</h2>": "<h2>🏆 "+safeTeamName(a>b?activeA:activeB)+" gewinnt die Runde!</h2>");
  matchIndex++;$("nextRound").classList.toggle("hidden",matchIndex>=schedule.length);$("toFinal").classList.toggle("hidden",matchIndex<schedule.length);
  renderSetupScores();renderNextMatch();showView("roundEndView");
 }
