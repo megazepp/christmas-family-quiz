@@ -73,1548 +73,1997 @@ button{cursor:pointer;font-weight:700;touch-action:manipulation}.primary{backgro
 </main>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <script>
-const Q=[
- [
-  "Natur",
-  "Welches Tier ist das größte Säugetier der Erde?",
-  "What is the largest mammal on Earth?",
-  "Der Blauwal",
-  "The blue whale"
- ],
- [
-  "Natur",
-  "Welche Farbe entsteht, wenn man Blau und Gelb mischt?",
-  "What color do you get when you mix blue and yellow?",
-  "Grün",
-  "Green"
- ],
- [
-  "Natur",
-  "Was brauchen Blumen zum Wachsen?",
-  "What do flowers need to grow?",
-  "Wasser, Licht und Erde",
-  "Water, light and soil"
- ],
- [
-  "Essen",
-  "Aus welcher Frucht werden Rosinen gemacht?",
-  "Raisins are made from which fruit?",
-  "Weintrauben",
-  "Grapes"
- ],
- [
-  "Essen",
-  "Welches Gewürz wird aus der Rinde eines Baumes gewonnen?",
-  "Which spice is made from tree bark?",
-  "Zimt",
-  "Cinnamon"
- ],
- [
-  "Geografie",
-  "Wie viele Kontinente gibt es üblicherweise?",
-  "How many continents are commonly recognized?",
-  "7",
-  "7"
- ],
- [
-  "Geografie",
-  "Was ist die Hauptstadt von Japan?",
-  "What is the capital of Japan?",
-  "Tokio",
-  "Tokyo"
- ],
- [
-  "Wissenschaft",
-  "Welcher Planet ist als Roter Planet bekannt?",
-  "Which planet is known as the Red Planet?",
-  "Mars",
-  "Mars"
- ],
- [
-  "Wissenschaft",
-  "Bei wie viel Grad Celsius gefriert Wasser ungefähr?",
-  "At about what temperature does water freeze in Celsius?",
-  "0 °C",
-  "0°C"
- ],
- [
-  "Wissenschaft",
-  "Wie viele Farben hat ein klassischer Regenbogen?",
-  "How many colors are traditionally named in a rainbow?",
-  "7",
-  "7"
- ],
- [
-  "Tiere",
-  "Wie nennt man ein junges Schaf?",
-  "What is a young sheep called?",
-  "Lamm",
-  "Lamb"
- ],
- [
-  "Tiere",
-  "Welches Tier sagt „Miau“?",
-  "Which animal says “meow”?",
-  "Katze",
-  "Cat"
- ],
- [
-  "Alltag",
-  "Wie viele Minuten hat eine Stunde?",
-  "How many minutes are in an hour?",
-  "60",
-  "60"
- ],
- [
-  "Alltag",
-  "Welcher Monat kommt direkt nach September?",
-  "Which month comes directly after September?",
-  "Oktober",
-  "October"
- ],
- [
-  "Alltag",
-  "Wie viele Monate haben 31 Tage?",
-  "How many months have 31 days?",
-  "7",
-  "7"
- ],
- [
-  "Körper",
-  "Welches Organ pumpt Blut durch den Körper?",
-  "Which organ pumps blood around the body?",
-  "Das Herz",
-  "The heart"
- ],
- [
-  "Körper",
-  "Wie viele Sinne werden traditionell beim Menschen genannt?",
-  "How many senses are traditionally listed for humans?",
-  "5",
-  "5"
- ],
- [
-  "Körper",
-  "Welche Körperteile benutzt man zum Hören?",
-  "Which body parts do we use to hear?",
-  "Ohren",
-  "Ears"
- ],
- [
-  "Sport",
-  "Wie viele Ringe hat das olympische Symbol?",
-  "How many rings are on the Olympic symbol?",
-  "5",
-  "5"
- ],
- [
-  "Sport",
-  "Wie viele Spieler hat eine Fußballmannschaft gleichzeitig auf dem Feld?",
-  "How many players does one soccer team have on the field?",
-  "11",
-  "11"
- ],
- [
-  "Allgemeinwissen",
-  "Wie viele Seiten hat ein Würfel?",
-  "How many faces does a cube have?",
-  "6",
-  "6"
- ],
- [
-  "Allgemeinwissen",
-  "Wie viele Stunden hat ein Tag?",
-  "How many hours are in a day?",
-  "24",
-  "24"
- ],
- [
-  "Allgemeinwissen",
-  "Wie viele Farben hat die Flagge Frankreichs?",
-  "How many colors are on the flag of France?",
-  "3",
-  "3"
- ],
- [
-  "Schätzen",
-  "Wie viele Tasten hat ein großes Konzertklavier?",
-  "Estimate: How many keys does a full-size concert piano have?",
-  "88",
-  "88"
- ],
- [
-  "Schätzen",
-  "Wie viele Felder hat ein Schachbrett?",
-  "Estimate: How many squares are on a chessboard?",
-  "64",
-  "64"
- ],
- [
-  "Schätzen",
-  "Wie viele Karten hat ein normales Kartenspiel ohne Joker?",
-  "Estimate: How many cards are in a standard deck without jokers?",
-  "52",
-  "52"
- ],
- [
-  "Weihnachten",
-  "Wie viele Tage hat eine normale Woche?",
-  "How many days are in a standard week?",
-  "7",
-  "7"
- ],
- [
-  "Alltag und Logik",
-  "Wie viele Zentimeter sind 3 Meter?",
-  "How many centimeters are 3 meters?",
-  "300",
-  "300"
- ],
- [
-  "Quatsch",
-  "Was ist schwerer: ein Kilo Federn oder ein Kilo Schokolade?",
-  "Which is heavier: a kilo of feathers or a kilo of chocolate?",
-  "Beides wiegt gleich viel.",
-  "They weigh the same."
- ],
- [
-  "Rätsel",
-  "Was wird nass, während es trocknet?",
-  "What gets wet while it dries?",
-  "Ein Handtuch.",
-  "A towel."
- ],
- [
-  "Quatsch",
-  "Was hat vier Beine, kann aber nicht laufen und steht oft am Esstisch?",
-  "What has four legs but cannot walk and often stands at the dinner table?",
-  "Ein Tisch.",
-  "A table."
- ],
- [
-  "Rätsel",
-  "Was hat einen Hals, aber keinen Kopf?",
-  "What has a neck but no head?",
-  "Eine Flasche.",
-  "A bottle."
- ],
- [
-  "Weihnachtschaos",
-  "Der Weihnachtsmann steckt im Schornstein fest. Was sollte er als Erstes tun?",
-  "Santa is stuck in the chimney. What should he do first?",
-  "Rückwärts wieder herausklettern und den Kamin künftig prüfen.",
-  "Climb back out and inspect the chimney next time."
- ],
- [
-  "Weihnachtschaos",
-  "Was wäre das unpraktischste Geschenk für jemanden, der ständig zu spät kommt?",
-  "What would be the least practical gift for someone who is always late?",
-  "Eine Uhr ohne Zeiger.",
-  "A clock without hands."
- ],
- [
-  "Quatsch",
-  "Welches Tier wäre vermutlich der schlechteste Paketbote?",
-  "Which animal would probably make the worst delivery driver?",
-  "Ein Faultier – die Pakete kämen irgendwann an.",
-  "A sloth – the packages would arrive eventually."
- ],
- [
-  "Familienalltag",
-  "Was verschwindet in Familienhaushalten auf mysteriöse Weise am häufigsten?",
-  "What mysteriously disappears most often in family homes?",
-  "Socken.",
-  "Socks."
- ],
- [
-  "Rätsel",
-  "Je mehr man davon wegnimmt, desto größer wird es. Was ist es?",
-  "The more you take away from it, the bigger it gets. What is it?",
-  "Ein Loch.",
-  "A hole."
- ],
- [
-  "Quatsch",
-  "Wenn Rentiere einen Führerschein hätten: Welche Prüfung wäre besonders schwierig?",
-  "If reindeer had driving licences, which test would be especially difficult?",
-  "Einparken mit dem Geweih.",
-  "Parking with antlers."
- ],
- [
-  "Weihnachten",
-  "Wie heißt das Rentier mit der berühmten roten Nase?",
-  "What is the name of the reindeer with the famous red nose?",
-  "Rudolph.",
-  "Rudolph."
- ],
- [
-  "Rätsel",
-  "Was hat viele Zähne, kann aber nicht beißen?",
-  "What has many teeth but cannot bite?",
-  "Ein Kamm.",
-  "A comb."
- ],
- [
-  "Quatsch",
-  "Was sollte man auf keinen Fall in den Toaster stecken, auch wenn es lustig klingt?",
-  "What should you never put in a toaster, even if it sounds funny?",
-  "Eine Gabel oder irgendetwas aus Metall.",
-  "A fork or anything made of metal."
- ],
- [
-  "Familienalltag",
-  "Was ist die typische Antwort auf die Frage „Was möchtest du essen?“",
-  "What is the classic answer to “What do you want to eat?”",
-  "„Weiß nicht“ – bis jemand etwas anderes vorschlägt.",
-  "“I don't know” – until someone suggests something else."
- ],
- [
-  "Rätsel",
-  "Was läuft, hat aber keine Beine?",
-  "What runs but has no legs?",
-  "Eine Uhr.",
-  "A clock."
- ],
- [
-  "Quatsch",
-  "Wenn ein Schneemann Urlaub macht, wohin sollte er besser nicht reisen?",
-  "If a snowman goes on holiday, where should he avoid travelling?",
-  "In die Wüste oder in die Sauna.",
-  "The desert or a sauna."
- ],
- [
-  "Weihnachtschaos",
-  "Was ist die größte Gefahr beim Plätzchenbacken?",
-  "What is the biggest danger when baking Christmas cookies?",
-  "Dass die Hälfte schon vor dem Dekorieren aufgegessen wird.",
-  "Eating half of them before decorating."
- ],
- [
-  "Rätsel",
-  "Was hat Städte, aber keine Häuser, Wälder, aber keine Bäume und Flüsse, aber kein Wasser?",
-  "What has cities but no houses, forests but no trees, and rivers but no water?",
-  "Eine Landkarte.",
-  "A map."
- ],
- [
-  "Quatsch",
-  "Welche Superkraft wäre an Weihnachten am nützlichsten?",
-  "Which superpower would be most useful at Christmas?",
-  "Geschenke perfekt einpacken oder den Abwasch verschwinden lassen.",
-  "Perfect gift-wrapping or making the dishes disappear."
- ],
- [
-  "Familienalltag",
-  "Was dauert meistens länger: einen Film auszusuchen oder ihn anzuschauen?",
-  "What usually takes longer: choosing a film or watching it?",
-  "Den Film auszusuchen.",
-  "Choosing the film."
- ],
- [
-  "Rätsel",
-  "Was kann um die ganze Welt reisen und bleibt trotzdem in einer Ecke?",
-  "What can travel around the world while staying in one corner?",
-  "Eine Briefmarke.",
-  "A postage stamp."
- ],
- [
-  "Quatsch",
-  "Warum sollte ein Pinguin keine Schneeballschlacht organisieren?",
-  "Why should a penguin not organise a snowball fight?",
-  "Er wäre viel zu gut getarnt und kaum zu finden.",
-  "It would be too well camouflaged to find."
- ],
- [
-  "Weihnachten",
-  "Wie viele Türchen hat ein klassischer Adventskalender?",
-  "How many doors does a classic Advent calendar have?",
-  "24.",
-  "24."
- ],
- [
-  "Rätsel",
-  "Was hat ein Auge, kann aber nicht sehen?",
-  "What has one eye but cannot see?",
-  "Eine Nadel.",
-  "A needle."
- ],
- [
-  "Quatsch",
-  "Was wäre das schlechteste Haustier für einen Haushalt voller Weihnachtsdekoration?",
-  "What would be the worst pet in a home full of Christmas decorations?",
-  "Eine neugierige Katze oder ein Ziegenbock.",
-  "A curious cat or a goat."
- ],
- [
-  "Familienalltag",
-  "Was ist die heimliche Hauptaufgabe beim Familienfoto?",
-  "What is the secret main task when taking a family photo?",
-  "Alle gleichzeitig zum Lächeln bringen und die Augen offen halten.",
-  "Getting everyone to smile with their eyes open at the same time."
- ],
- [
-  "Rätsel",
-  "Was hat Schlüssel, aber keine Schlösser?",
-  "What has keys but no locks?",
-  "Ein Klavier.",
-  "A piano."
- ],
- [
-  "Quatsch",
-  "Wenn der Weihnachtsbaum sprechen könnte, worüber würde er sich beschweren?",
-  "If the Christmas tree could talk, what would it complain about?",
-  "Über Lametta, Kugeln und dass niemand die Nadeln wegräumt.",
-  "Tinsel, baubles and nobody cleaning up the needles."
- ],
- [
-  "Schätzen",
-  "Wie viele Minuten dauert es ungefähr, bis ein durchschnittlicher Mensch „nur kurz“ sein Handy checkt und hängen bleibt?",
-  "About how many minutes does a person spend checking their phone “just quickly” before getting distracted?",
-  "Eine völlig familienabhängige Schätzung – die lustigste plausible Antwort gewinnt.",
-  "A family-dependent estimate – the funniest plausible answer wins."
- ],
- [
-  "Rätsel",
-  "Was hat Hände, kann aber nicht klatschen?",
-  "What has hands but cannot clap?",
-  "Eine Uhr.",
-  "A clock."
- ],
- [
-  "Quatsch",
-  "Welcher Gegenstand wäre als Krone für einen Schneemann am besten geeignet?",
-  "Which object would make the best crown for a snowman?",
-  "Ein Kochtopf oder ein Sieb.",
-  "A cooking pot or a colander."
- ],
- [
-  "Weihnachtschaos",
-  "Was sollte man tun, wenn man beim Wichteln das eigene Geschenk zieht?",
-  "What should you do if you draw your own gift in Secret Santa?",
-  "So tun, als wäre es genau das, was man sich gewünscht hat.",
-  "Pretend it is exactly what you wished for."
- ],
- [
-  "Familienalltag",
-  "Was ist schwieriger: eine Fernbedienung zu finden oder sich auf ein Fernsehprogramm zu einigen?",
-  "What's harder: finding the remote or agreeing on what to watch?",
-  "Sich auf ein Programm zu einigen.",
-  "Agreeing on a programme."
- ],
- [
-  "Rätsel",
-  "Was wird größer, wenn man es auf den Kopf stellt?",
-  "What gets bigger when you turn it upside down?",
-  "Die Zahl 6 wird zur 9.",
-  "The number 6 becomes a 9."
- ],
- [
-  "Quatsch",
-  "Wenn dein Kühlschrank nachts sprechen könnte, was würde er wahrscheinlich sagen?",
-  "If your fridge could talk at night, what would it probably say?",
-  "„Schon wieder? Du warst vor zehn Minuten hier!“",
-  "“Again? You were here ten minutes ago!”"
- ],
- [
-  "Weihnachten",
-  "Wie nennt man das Lied, das viele Menschen an Weihnachten unter dem Baum singen?",
-  "What do many people sing together around the Christmas tree?",
-  "Weihnachtslieder.",
-  "Christmas carols."
- ],
- [
-  "Rätsel",
-  "Was hat Blätter, aber keine Äste?",
-  "What has pages but no branches?",
-  "Ein Buch.",
-  "A book."
- ],
- [
-  "Quatsch",
-  "Welche olympische Disziplin sollte es beim Familienfest geben?",
-  "Which Olympic event should exist at a family gathering?",
-  "Geschenkpapier-Weitwurf oder Plätzchen-Stapeln.",
-  "Gift-wrap throwing or cookie stacking."
- ],
- [
-  "Familienalltag",
-  "Was ist die beste Strategie, wenn alle gleichzeitig in der Küche helfen wollen?",
-  "What's the best strategy when everyone wants to help in the kitchen at once?",
-  "Klare Aufgaben verteilen – und eine Person darf nur probieren.",
-  "Assign clear jobs – and one person is only allowed to taste."
- ],
- [
-  "Rätsel",
-  "Was hat einen Rücken und vier Beine, aber keinen Kopf?",
-  "What has a back and four legs but no head?",
-  "Ein Stuhl.",
-  "A chair."
- ],
- [
-  "Quatsch",
-  "Was wäre ein besonders schlechter Name für ein Rentier?",
-  "What would be a particularly bad name for a reindeer?",
-  "„Parkverbot“ oder „Nasenlicht“ – kreative Antworten zählen.",
-  "“No Parking” or “Nose Lamp” – creative answers count."
- ],
- [
-  "Schätzen",
-  "Wie viele Plätzchen passen wohl auf einen durchschnittlichen Essteller, bevor der Turm umfällt?",
-  "How many cookies might fit on a dinner plate before the tower falls over?",
-  "Die nächstliegende Schätzung gewinnt.",
-  "The closest estimate wins."
- ],
- [
-  "Rätsel",
-  "Was kann man fangen, aber nicht werfen?",
-  "What can you catch but not throw?",
-  "Eine Erkältung.",
-  "A cold."
- ],
- [
-  "Weihnachtschaos",
-  "Was ist der sicherste Weg, Geschenkpapier ordentlich zu schneiden?",
-  "What is the safest way to cut wrapping paper neatly?",
-  "Mit einer Schere und etwas Geduld – nicht mit den Zähnen.",
-  "With scissors and a little patience – not your teeth."
- ],
- [
-  "Quatsch",
-  "Wenn Tiere eine Weihnachtsfeier veranstalten, wer würde wahrscheinlich das Buffet bewachen?",
-  "If animals held a Christmas party, who would probably guard the buffet?",
-  "Ein Hund – zumindest bis es etwas zu essen gibt.",
-  "A dog – at least until there's food."
- ],
- [
-  "Familienalltag",
-  "Welche drei Worte beenden fast jede Diskussion über das Abendessen?",
-  "Which three words end almost every discussion about dinner?",
-  "„Dann gibt's Nudeln.“",
-  "“Then we're having pasta.”"
- ],
- [
-  "Rätsel",
-  "Was hat ein Bett, schläft aber nie?",
-  "What has a bed but never sleeps?",
-  "Ein Flussbett.",
-  "A riverbed."
- ],
- [
-  "Quatsch",
-  "Was sollte ein Elf auf keinen Fall als Nebenjob machen?",
-  "What should an elf definitely not do as a side job?",
-  "Schornsteinfeger – zu viel Konkurrenz.",
-  "Chimney sweep – too much competition."
- ],
- [
-  "Schätzen",
-  "Wie viele Geschenkband-Schleifen kann man in einer Minute basteln?",
-  "How many gift-ribbon bows can you make in one minute?",
-  "Die nächstliegende Schätzung gewinnt.",
-  "The closest estimate wins."
- ],
- [
-  "Weihnachtschaos",
-  "Was ist beim Schmücken des Weihnachtsbaums die wichtigste Regel?",
-  "What's the most important rule when decorating the Christmas tree?",
-  "Die Spitze muss gerade sein – zumindest auf dem Foto.",
-  "The top must be straight – at least in the photo."
- ],
- [
-  "Quatsch",
-  "Welche Erfindung würde den Familienalltag sofort verbessern?",
-  "Which invention would instantly improve family life?",
-  "Eine selbstaufräumende Küche oder eine Fernbedienung für die Heizung.",
-  "A self-cleaning kitchen or a remote control for the heating."
- ],
- [
-  "Rätsel",
-  "Was hat viele Ringe, aber keinen Finger?",
-  "What has many rings but no fingers?",
-  "Ein Baumstamm.",
-  "A tree trunk."
- ],
- [
-  "Familienalltag",
-  "Was ist die häufigste Reaktion, wenn jemand sagt „Ich habe eine Überraschung“?",
-  "What's the most common reaction when someone says “I have a surprise”?",
-  "„Ist es etwas zu essen?“",
-  "“Is it something to eat?”"
- ],
- [
-  "Quatsch",
-  "Wenn ein Schneemann einen Beruf hätte, welcher wäre ideal?",
-  "If a snowman had a job, what would be ideal?",
-  "Kühlschranktester oder Eisverkäufer.",
-  "Fridge tester or ice-cream seller."
- ],
- [
-  "Rätsel",
-  "Was kann man hören, aber nicht sehen oder anfassen?",
-  "What can you hear but cannot see or touch?",
-  "Ein Geräusch oder Musik.",
-  "A sound or music."
- ],
- [
-  "Weihnachten",
-  "Wie heißt die Zeit vor Weihnachten mit den vier Sonntagen?",
-  "What is the season before Christmas with four Sundays called?",
-  "Advent.",
-  "Advent."
- ],
- [
-  "Quatsch",
-  "Was wäre das peinlichste Geräusch, das ein Rentier beim Landen machen könnte?",
-  "What would be the most embarrassing sound for a reindeer to make when landing?",
-  "Ein lautes Quietschen wie bei einer alten Tür.",
-  "A loud squeak like an old door."
- ],
- [
-  "Familienalltag",
-  "Was sollte man beim gemeinsamen Kochen niemals unterschätzen?",
-  "What should you never underestimate when cooking together?",
-  "Wie schnell die Küche danach aussieht wie ein Schlachtfeld.",
-  "How quickly the kitchen looks like a battlefield."
- ],
- [
-  "Rätsel",
-  "Was hat einen Kopf und einen Fuß, aber keinen Körper?",
-  "What has a head and a foot but no body?",
-  "Ein Bett.",
-  "A bed."
- ],
- [
-  "Quatsch",
-  "Was wäre die schlechteste Tarnung für den Weihnachtsmann?",
-  "What would be the worst disguise for Santa?",
-  "Ein roter Anzug mit „Weihnachtsmann“ auf dem Rücken.",
-  "A red suit with “Santa” written on the back."
- ],
- [
-  "Quatsch",
-  "Welches Haushaltsgerät wäre der schlechteste Mitbewohner?",
-  "Which household appliance would make the worst housemate?",
-  "Der Staubsauger – er macht ständig Lärm und kommt ungefragt vorbei.",
-  "The vacuum cleaner – always noisy and dropping in uninvited."
- ],
- [
-  "Rätsel",
-  "Was wird nass, während es trocknet?",
-  "What gets wet while it dries?",
-  "Ein Handtuch.",
-  "A towel."
- ],
- [
-  "Familienalltag",
-  "Wer würde am ehesten den eigenen Geburtstag vergessen?",
-  "Who is most likely to forget their own birthday?",
-  "Die Familie stimmt ab – gute Begründungen zählen!",
-  "The family votes – good reasons count!"
- ],
- [
-  "Quatsch",
-  "Wenn ein Schneemann einen Beruf hätte, welcher wäre ideal?",
-  "If a snowman had a job, what would be ideal?",
-  "Kühlschranktester oder Eisverkäufer.",
-  "Fridge tester or ice-cream seller."
- ],
- [
-  "Rätsel",
-  "Was hat viele Zähne, kann aber nicht beißen?",
-  "What has many teeth but cannot bite?",
-  "Ein Kamm.",
-  "A comb."
- ],
- [
-  "Weihnachtschaos",
-  "Was ist die größte Gefahr beim Plätzchenbacken?",
-  "What is the biggest danger when baking Christmas cookies?",
-  "Dass die Hälfte vor dem Verzieren aufgegessen wird.",
-  "Eating half before decorating."
- ],
- [
-  "Quatsch",
-  "Was würde dein Kühlschrank nachts sagen, wenn er sprechen könnte?",
-  "What would your fridge say at night if it could talk?",
-  "„Du warst vor zehn Minuten schon hier!“",
-  "“You were here ten minutes ago!”"
- ],
- [
-  "Rätsel",
-  "Je mehr man davon wegnimmt, desto größer wird es. Was ist es?",
-  "The more you take away from it, the bigger it gets. What is it?",
-  "Ein Loch.",
-  "A hole."
- ],
- [
-  "Familienalltag",
-  "Was dauert länger: einen Film auszusuchen oder ihn anzuschauen?",
-  "What takes longer: choosing a film or watching it?",
-  "Den Film auszusuchen.",
-  "Choosing the film."
- ],
- [
-  "Quatsch",
-  "Welches Tier wäre der schlechteste Paketbote?",
-  "Which animal would make the worst delivery driver?",
-  "Ein Faultier – die Lieferung kommt irgendwann.",
-  "A sloth – the delivery arrives eventually."
- ],
- [
-  "Rätsel",
-  "Was kann um die ganze Welt reisen und bleibt trotzdem in einer Ecke?",
-  "What can travel around the world while staying in one corner?",
-  "Eine Briefmarke.",
-  "A postage stamp."
- ],
- [
-  "Weihnachten",
-  "Wie viele Türchen hat ein klassischer Adventskalender?",
-  "How many doors does a classic Advent calendar have?",
-  "24.",
-  "24."
- ],
- [
-  "Quatsch",
-  "Welche Superkraft wäre an Weihnachten am nützlichsten?",
-  "Which superpower would be most useful at Christmas?",
-  "Geschenke perfekt einpacken oder den Abwasch verschwinden lassen.",
-  "Perfect gift wrapping or making the dishes disappear."
- ],
- [
-  "Rätsel",
-  "Was hat Schlüssel, aber keine Schlösser?",
-  "What has keys but no locks?",
-  "Ein Klavier.",
-  "A piano."
- ],
- [
-  "Familienalltag",
-  "Was ist die typische Antwort auf „Was möchtest du essen?“",
-  "What is the classic answer to “What do you want to eat?”",
-  "„Weiß nicht“ – bis jemand etwas anderes vorschlägt.",
-  "“I don't know” – until someone suggests something else."
- ],
- [
-  "Quatsch",
-  "Was wäre das unpraktischste Geschenk für einen Pinguin?",
-  "What would be the least practical gift for a penguin?",
-  "Ein Strandhandtuch für die Wüste.",
-  "A beach towel for the desert."
- ],
- [
-  "Rätsel",
-  "Was kann man fangen, aber nicht werfen?",
-  "What can you catch but not throw?",
-  "Eine Erkältung.",
-  "A cold."
- ],
- [
-  "Weihnachtschaos",
-  "Was sollte man tun, wenn man beim Wichteln das eigene Geschenk zieht?",
-  "What should you do if you draw your own gift in Secret Santa?",
-  "So tun, als wäre es genau das, was man sich gewünscht hat.",
-  "Pretend it is exactly what you wished for."
- ],
- [
-  "Quatsch",
-  "Wenn der Weihnachtsmann eine App hätte, was müsste sie können?",
-  "If Santa had an app, what would it need to do?",
-  "Wunschzettel sortieren und Routen planen.",
-  "Sort wish lists and plan routes."
- ],
- [
-  "Rätsel",
-  "Was hat Städte, aber keine Häuser, Wälder, aber keine Bäume?",
-  "What has cities but no houses and forests but no trees?",
-  "Eine Landkarte.",
-  "A map."
- ],
- [
-  "Familienalltag",
-  "Was ist das sicherste Zeichen, dass Besuch gleich kommt?",
-  "What's the surest sign that guests are about to arrive?",
-  "Plötzlich räumen alle gleichzeitig auf.",
-  "Everyone suddenly starts tidying up."
- ],
- [
-  "Quatsch",
-  "Welches Gemüse wäre der beste Geheimagent?",
-  "Which vegetable would make the best secret agent?",
-  "Eine Erbse – sie kann sich gut verstecken.",
-  "A pea – it is good at hiding."
- ],
- [
-  "Rätsel",
-  "Was hat einen Hals, aber keinen Kopf?",
-  "What has a neck but no head?",
-  "Eine Flasche.",
-  "A bottle."
- ],
- [
-  "Weihnachten",
-  "Wie heißt der Abend vor dem ersten Weihnachtstag?",
-  "What is the evening before Christmas Day called?",
-  "Heiligabend.",
-  "Christmas Eve."
- ],
- [
-  "Quatsch",
-  "Was wäre das peinlichste Geräusch für ein Rentier bei der Landung?",
-  "What would be the most embarrassing sound for a reindeer landing?",
-  "Ein lautes Quietschen wie bei einer alten Tür.",
-  "A loud squeak like an old door."
- ],
- [
-  "Rätsel",
-  "Was hat ein Auge, kann aber nicht sehen?",
-  "What has one eye but cannot see?",
-  "Eine Nadel.",
-  "A needle."
- ],
- [
-  "Familienalltag",
-  "Welche Sache verschwindet in Familienhaushalten besonders oft?",
-  "What disappears especially often in family homes?",
-  "Socken.",
-  "Socks."
- ],
- [
-  "Quatsch",
-  "Was sollte auf keinen Fall auf eine Pizza, wenn du bestimmst?",
-  "What should never go on a pizza if you make the rules?",
-  "Freie Antwort – verteidige deine Pizza-Ehre!",
-  "Open answer – defend your pizza honour!"
- ],
- [
-  "Rätsel",
-  "Was läuft, hat aber keine Beine?",
-  "What runs but has no legs?",
-  "Eine Uhr.",
-  "A clock."
- ],
- [
-  "Weihnachtschaos",
-  "Wie erkennt man improvisiertes Geschenkeeinpacken?",
-  "How can you spot improvised gift wrapping?",
-  "Sehr viel Klebeband und seltsame Ecken.",
-  "Lots of tape and strange corners."
- ],
- [
-  "Quatsch",
-  "Welche olympische Disziplin passt am besten zu einem gemütlichen Sonntag?",
-  "Which Olympic event best suits a lazy Sunday?",
-  "Schnellliegen oder Deckenweitwurf.",
-  "Speed lounging or blanket throwing."
- ],
- [
-  "Essen",
-  "Welches Gemüse bringt einen beim Schneiden oft zum Weinen?",
-  "Which vegetable often makes people cry when cut?",
-  "Zwiebel.",
-  "Onion."
- ],
- [
-  "Tiere",
-  "Welches Tier kann seine Farbe zur Tarnung ändern?",
-  "Which animal can change its colour for camouflage?",
-  "Chamäleon.",
-  "Chameleon."
- ],
- [
-  "Geografie",
-  "Wie heißt die Hauptstadt von Spanien?",
-  "What is the capital of Spain?",
-  "Madrid.",
-  "Madrid."
- ],
- [
-  "Wissenschaft",
-  "Wie nennt man die Wissenschaft von den Pflanzen?",
-  "What is the science of plants called?",
-  "Botanik.",
-  "Botany."
- ],
- [
-  "Sport",
-  "Wie nennt man beim Fußball drei Tore eines Spielers in einem Spiel?",
-  "What is it called when a player scores three goals in one football match?",
-  "Hattrick.",
-  "A hat-trick."
- ],
- [
-  "Alltag",
-  "Wie nennt man ein Wort, das vorwärts und rückwärts gleich gelesen wird?",
-  "What do you call a word that reads the same forwards and backwards?",
-  "Palindrom.",
-  "Palindrome."
- ],
- [
-  "Natur",
-  "Wie nennt man den Moment, wenn die Sonne morgens erscheint?",
-  "What is the moment when the sun appears in the morning called?",
-  "Sonnenaufgang.",
-  "Sunrise."
- ],
- [
-  "Tiere",
-  "Welches Tier ist für sein lautes Quaken bekannt?",
-  "Which animal is known for its loud croaking?",
-  "Frosch.",
-  "Frog."
- ],
- [
-  "Geografie",
-  "Welcher Fluss fließt durch London?",
-  "Which river flows through London?",
-  "Die Themse.",
-  "The Thames."
- ],
- [
-  "Wissenschaft",
-  "Wie nennt man Tiere, die an Land und im Wasser leben können?",
-  "What do we call animals that can live on land and in water?",
-  "Amphibien.",
-  "Amphibians."
- ],
- [
-  "Essen",
-  "Welche Frucht wird getrocknet zur Rosine?",
-  "Which fruit becomes a raisin when dried?",
-  "Weintraube.",
-  "Grape."
- ],
- [
-  "Allgemeinwissen",
-  "Wie viele Nullen hat eine Million?",
-  "How many zeros are in one million?",
-  "Sechs.",
-  "Six."
- ],
- [
-  "Tiere",
-  "Welches Tier baut Dämme in Flüssen?",
-  "Which animal builds dams in rivers?",
-  "Biber.",
-  "Beaver."
- ],
- [
-  "Geografie",
-  "Wie heißt die Hauptstadt von Portugal?",
-  "What is the capital of Portugal?",
-  "Lissabon.",
-  "Lisbon."
- ],
- [
-  "Natur",
-  "Wie nennt man kleine Eiskristalle auf Pflanzen im Winter?",
-  "What are tiny ice crystals on plants in winter called?",
-  "Reif.",
-  "Frost."
- ],
- [
-  "Wissenschaft",
-  "Wie nennt man die Umwandlung von flüssigem Wasser in Wasserdampf?",
-  "What is the change from liquid water to water vapour called?",
-  "Verdunstung.",
-  "Evaporation."
- ],
- [
-  "Sport",
-  "Wie nennt man es beim Bowling, wenn alle Pins mit dem ersten Wurf fallen?",
-  "What is it called in bowling when all pins fall with the first throw?",
-  "Strike.",
-  "Strike."
- ],
- [
-  "Quatsch",
-  "Welches Haushaltsgerät wäre der beste DJ auf einer Party?",
-  "Which household appliance would make the best DJ at a party?",
-  "Der Mixer – er bringt alles durcheinander.",
-  "The blender – it mixes everything up."
- ],
- [
-  "Rätsel",
-  "Was kann man brechen, ohne es anzufassen?",
-  "What can you break without touching it?",
-  "Ein Versprechen.",
-  "A promise."
- ],
- [
-  "Familienalltag",
-  "Was ist die diplomatischste Antwort auf „Wer hat das letzte Stück genommen?“",
-  "What's the most diplomatic answer to “Who took the last piece?”",
-  "„Es war ein Gemeinschaftsprojekt.“",
-  "“It was a group effort.”"
- ],
- [
-  "Weihnachten",
-  "Welche Pflanze mit roten Blättern wird oft als Weihnachtsstern bezeichnet?",
-  "Which plant with red leaves is often called the Christmas star?",
-  "Poinsettie / Weihnachtsstern.",
-  "Poinsettia."
- ],
- [
-  "Quatsch",
-  "Was wäre ein besonders schlechter Name für ein Rentier?",
-  "What would be a particularly bad name for a reindeer?",
-  "Parkverbot oder Nasenlicht – eigene Ideen zählen!",
-  "No Parking or Nose Lamp – your ideas count!"
- ],
- [
-  "Rätsel",
-  "Was hat einen Kopf und einen Schwanz, aber keinen Körper?",
-  "What has a head and a tail but no body?",
-  "Eine Münze.",
-  "A coin."
- ],
- [
-  "Tiere",
-  "Welches Tier hat einen langen Rüssel?",
-  "Which animal has a long trunk?",
-  "Elefant.",
-  "Elephant."
- ],
- [
-  "Essen",
-  "Welches italienische Dessert bedeutet ungefähr „zieh mich hoch“?",
-  "Which Italian dessert roughly means “pick me up”?",
-  "Tiramisu.",
-  "Tiramisu."
- ],
- [
-  "Geografie",
-  "Wie heißt die Hauptstadt von Schweden?",
-  "What is the capital of Sweden?",
-  "Stockholm.",
-  "Stockholm."
- ],
- [
-  "Alltag",
-  "Wie viele Monate hat ein Jahr?",
-  "How many months are there in a year?",
-  "12.",
-  "12."
- ],
- [
-  "Natur",
-  "Wie nennt man gefrorene Regentropfen, die als Eiskörner fallen?",
-  "What do we call frozen raindrops that fall as ice pellets?",
-  "Hagel.",
-  "Hail."
- ],
- [
-  "Quatsch",
-  "Was wäre das unpassendste Geräusch für einen Wecker am Weihnachtsmorgen?",
-  "What would be the most unsuitable alarm sound on Christmas morning?",
-  "Ein Staubsauger oder eine Sirene.",
-  "A vacuum cleaner or a siren."
- ],
- [
-  "Familienalltag",
-  "Was sollte bei einem Spieleabend die wichtigste Regel sein?",
-  "What should be the most important rule on game night?",
-  "Fair bleiben – und niemand wirft das Brett um!",
-  "Play fair – and nobody flips the board!"
- ],
- [
-  "Rätsel",
-  "Was hat einen Daumen und vier Finger, ist aber nicht lebendig?",
-  "What has a thumb and four fingers but is not alive?",
-  "Ein Handschuh.",
-  "A glove."
- ],
- [
-  "Weihnachtschaos",
-  "Was macht man, wenn die Plätzchen im Ofen etwas zu dunkel werden?",
-  "What do you do when the cookies get a little too dark in the oven?",
-  "Sie heißen jetzt extra-knusprige Spezialedition.",
-  "They are now the extra-crispy special edition."
- ],
- [
-  "Quatsch",
-  "Welcher Gegenstand sollte eine eigene Talkshow bekommen?",
-  "Which object deserves its own talk show?",
-  "Die Fernbedienung – sie kennt alle Familiengeheimnisse.",
-  "The remote control – it knows all the family secrets."
- ],
- [
-  "Essen",
-  "Welches Gemüse ist die Hauptzutat von Sauerkraut?",
-  "Which vegetable is the main ingredient in sauerkraut?",
-  "Weißkohl.",
-  "White cabbage."
- ],
- [
-  "Tiere",
-  "Welches Tier ist für seine Stacheln bekannt und rollt sich bei Gefahr ein?",
-  "Which animal is known for its spines and curls up when threatened?",
-  "Igel.",
-  "Hedgehog."
- ],
- [
-  "Geografie",
-  "Wie heißt die Hauptstadt von Finnland?",
-  "What is the capital of Finland?",
-  "Helsinki.",
-  "Helsinki."
- ],
- [
-  "Wissenschaft",
-  "Wie nennt man die Energie, die von der Sonne kommt?",
-  "What do we call energy that comes from the sun?",
-  "Solarenergie.",
-  "Solar energy."
- ],
- [
-  "Quatsch",
-  "Was wäre das beste Haustier für einen Zauberer?",
-  "What would be the best pet for a magician?",
-  "Ein Kaninchen – es kennt schon den Trick mit dem Hut.",
-  "A rabbit – it already knows the hat trick."
- ],
- [
-  "Rätsel",
-  "Was hat viele Seiten, aber keine Geschichte?",
-  "What has many sides but no story?",
-  "Ein Würfel.",
-  "A die."
- ],
- [
-  "Familienalltag",
-  "Was ist das häufigste Missverständnis bei „Ich bin gleich fertig“?",
-  "What's the most common misunderstanding in “I'll be ready in a minute”?",
-  "Dass „gleich“ tatsächlich eine Minute bedeutet.",
-  "That “in a minute” actually means one minute."
- ],
- [
-  "Weihnachten",
-  "Wie nennt man die Zeit vor Weihnachten mit den vier Sonntagen?",
-  "What is the season before Christmas with four Sundays called?",
-  "Advent.",
-  "Advent."
- ],
- [
-  "Sport",
-  "Wie nennt man beim Schach den Zug, bei dem der König nicht mehr entkommen kann?",
-  "What is the chess position called when the king cannot escape?",
-  "Schachmatt.",
-  "Checkmate."
- ],
- [
-  "Tiere",
-  "Welches Tier sammelt Honig und lebt in einem Bienenstock?",
-  "Which animal collects honey and lives in a hive?",
-  "Biene.",
-  "Bee."
- ],
- [
-  "Geografie",
-  "Wie heißt die Hauptstadt von Österreich?",
-  "What is the capital of Austria?",
-  "Wien.",
-  "Vienna."
- ],
- [
-  "Natur",
-  "Wie nennt man einen Wald, in dem vor allem Nadelbäume wachsen?",
-  "What do we call a forest where mostly coniferous trees grow?",
-  "Nadelwald.",
-  "Coniferous forest."
- ],
- [
-  "Quatsch",
-  "Wenn du für einen Tag unsichtbar wärst, was wäre dein harmlosester Streich?",
-  "If you were invisible for a day, what harmless prank would you play?",
-  "Freie Antwort – die originellste Idee gewinnt.",
-  "Open answer – the most original idea wins."
- ],
- [
-  "Rätsel",
-  "Was hat zwei Hände und ein Gesicht, aber keine Arme und Beine?",
-  "What has two hands and a face but no arms or legs?",
-  "Eine Uhr.",
-  "A clock."
- ],
- [
-  "Familienalltag",
-  "Was ist die häufigste Reaktion auf „Ich habe eine Überraschung“?",
-  "What's the most common reaction to “I have a surprise”?",
-  "„Ist es etwas zu essen?“",
-  "“Is it something to eat?”"
- ],
- [
-  "Weihnachtschaos",
-  "Wie erkennt man, dass jemand beim Geschenkeeinpacken improvisiert hat?",
-  "How can you tell someone improvised while wrapping presents?",
-  "Es gibt sehr viel Klebeband und seltsame Ecken.",
-  "There is lots of tape and strange corners."
- ],
- [
-  "Essen",
-  "Welches Getränk wird aus gerösteten Bohnen zubereitet?",
-  "Which drink is made from roasted beans?",
-  "Kaffee.",
-  "Coffee."
- ],
- [
-  "Tiere",
-  "Welches Tier baut ein Netz, um Insekten zu fangen?",
-  "Which animal builds a web to catch insects?",
-  "Spinne.",
-  "Spider."
- ],
- [
-  "Geografie",
-  "Wie heißt die Hauptstadt von Irland?",
-  "What is the capital of Ireland?",
-  "Dublin.",
-  "Dublin."
- ],
- [
-  "Wissenschaft",
-  "Wie nennt man die Lehre vom Wetter?",
-  "What is the study of weather called?",
-  "Meteorologie.",
-  "Meteorology."
- ],
- [
-  "Allgemeinwissen",
-  "Wie viele Beine hat ein Insekt?",
-  "How many legs does an insect have?",
-  "Sechs.",
-  "Six."
- ],
- [
-  "Quatsch",
-  "Wenn dein linker Schuh sprechen könnte, worüber würde er sich beschweren?",
-  "If your left shoe could talk, what would it complain about?",
-  "Dass er immer mit dem rechten verglichen wird.",
-  "That it is always compared with the right shoe."
- ],
- [
-  "Rätsel",
-  "Was hat einen Mund, aber kann nicht sprechen?",
-  "What has a mouth but cannot speak?",
-  "Ein Fluss.",
-  "A river."
- ],
- [
-  "Weihnachten",
-  "Welche Süßigkeit wird oft als Zuckerstange zu Weihnachten verschenkt?",
-  "Which sweet is often given as a candy cane at Christmas?",
-  "Zuckerstange.",
-  "Candy cane."
- ],
- [
-  "Familienalltag",
-  "Was ist beim Familienfest am wichtigsten, damit alle Spaß haben?",
-  "What's most important at a family gathering so everyone has fun?",
-  "Gute Laune, etwas Leckeres und ein bisschen Geduld.",
-  "Good humour, tasty food and a little patience."
- ],
- [
-  "Quatsch",
-  "Was wäre die lustigste Durchsage in einem Supermarkt?",
-  "What would be the funniest announcement in a supermarket?",
-  "„Die letzte Schokolade sucht ein neues Zuhause!“",
-  "“The last chocolate is looking for a new home!”"
- ],
- [
-  "Rätsel",
-  "Was wird immer kürzer, je länger es brennt?",
-  "What gets shorter the longer it burns?",
-  "Eine Kerze.",
-  "A candle."
- ],
- [
-  "Tiere",
-  "Welches Tier ist das größte an Land lebende Säugetier?",
-  "What is the largest land mammal?",
-  "Der Afrikanische Elefant.",
-  "The African elephant."
- ],
- [
-  "Geografie",
-  "Wie heißt die Hauptstadt von Norwegen?",
-  "What is the capital of Norway?",
-  "Oslo.",
-  "Oslo."
- ],
- [
-  "Natur",
-  "Wie nennt man den Übergang von Winter zu Sommer?",
-  "What is the season between winter and summer called?",
-  "Frühling.",
-  "Spring."
- ],
- [
-  "Wissenschaft",
-  "Wie nennt man die Kraft, die Gegenstände zur Erde zieht?",
-  "What do we call the force that pulls objects towards Earth?",
-  "Schwerkraft.",
-  "Gravity."
- ],
- [
-  "Sport",
-  "Wie viele Punkte zählt ein Basketballtreffer innerhalb der Dreierlinie?",
-  "How many points is a basketball shot worth from inside the three-point line?",
-  "Zwei Punkte.",
-  "Two points."
- ],
- [
-  "Quatsch",
-  "Was sollte auf keinen Fall auf einer Pizza landen, wenn du das Rezept bestimmst?",
-  "What should never go on a pizza if you make the rules?",
-  "Freie Antwort – verteidige deine Pizza-Ehre!",
-  "Open answer – defend your pizza honour!"
- ],
- [
-  "Rätsel",
-  "Was kann man öffnen, aber nicht schließen?",
-  "What can you open but cannot close?",
-  "Ein Ei.",
-  "An egg."
- ],
- [
-  "Familienalltag",
-  "Welche Aufgabe wird beim Aufräumen am häufigsten „gleich“ erledigt?",
-  "Which chore is most often done “in a minute” when tidying up?",
-  "Die eigenen Sachen wegräumen.",
-  "Putting away one's own things."
- ],
- [
-  "Weihnachtschaos",
-  "Was ist die beste Strategie gegen Geschenkpapier, das sich ständig wieder aufrollt?",
-  "What's the best strategy against wrapping paper that keeps rolling back up?",
-  "Klebeband bereitlegen und tief durchatmen.",
-  "Have tape ready and take a deep breath."
- ],
- [
-  "Quatsch",
-  "Welcher Gegenstand sollte eine eigene Talkshow moderieren?",
-  "Which object should host its own talk show?",
-  "Die Fernbedienung – sie kennt alle Geheimnisse.",
-  "The remote control – it knows all the secrets."
- ],
- [
-  "Tiere",
-  "Welches Tier ist für sein Gedächtnis und seinen Rüssel bekannt?",
-  "Which animal is known for its memory and trunk?",
-  "Elefant.",
-  "Elephant."
- ],
- [
-  "Essen",
-  "Welche Frucht ist die Hauptzutat von Apfelmus?",
-  "Which fruit is the main ingredient in apple sauce?",
-  "Äpfel.",
-  "Apples."
- ],
- [
-  "Geografie",
-  "Auf welchem Kontinent liegt Argentinien?",
-  "On which continent is Argentina?",
-  "Südamerika.",
-  "South America."
- ],
- [
-  "Alltag",
-  "Wie nennt man eine Person, die Bücher schreibt?",
-  "What do you call a person who writes books?",
-  "Autor oder Autorin.",
-  "Author."
- ],
- [
-  "Rätsel",
-  "Was hat vier Räder und fliegt?",
-  "What has four wheels and flies?",
-  "Ein Müllwagen – die Müllfliegen!",
-  "A garbage truck – with garbage flies!"
- ],
- [
-  "Quatsch",
-  "Welche Regel sollte für alle gelten, die den letzten Keks nehmen?",
-  "What rule should apply to anyone who takes the last cookie?",
-  "Sie müssen eine Dankesrede halten.",
-  "They must give an acceptance speech."
- ],
- [
-  "Weihnachten",
-  "Wie nennt man die Dekoration aus grünen Zweigen, die oft an Türen hängt?",
-  "What is the decoration made of green branches often hung on doors called?",
-  "Ein Türkranz.",
-  "A door wreath."
- ],
- [
-  "Wissenschaft",
-  "Wie nennt man die Wissenschaft von den Sternen und Planeten?",
-  "What is the science of stars and planets called?",
-  "Astronomie.",
-  "Astronomy."
- ],
- [
-  "Natur",
-  "Wie nennt man gefrorenes Wasser?",
-  "What do we call frozen water?",
-  "Eis.",
-  "Ice."
- ],
- [
-  "Sport",
-  "Wie nennt man das Spielgerät, mit dem man beim Golf den Ball schlägt?",
-  "What is the equipment used to hit the ball in golf called?",
-  "Golfschläger.",
-  "Golf club."
- ],
- [
-  "Quatsch",
-  "Wenn du ein neues Geräusch erfinden könntest, wofür wäre es gedacht?",
-  "If you could invent a new sound, what would it be for?",
-  "Freie Antwort – das Geräusch muss vorgemacht werden!",
-  "Open answer – you must demonstrate the sound!"
- ],
- [
-  "Rätsel",
-  "Was hat einen Fuß und einen Kopf und liegt oft im Schlafzimmer?",
-  "What has a foot and a head and is often found in a bedroom?",
-  "Ein Bett.",
-  "A bed."
- ],
- [
-  "Tiere",
-  "Welches Tier kann besonders gut imitieren und Wörter nachsprechen?",
-  "Which animal is especially good at mimicking and repeating words?",
-  "Papagei.",
-  "Parrot."
- ],
- [
-  "Geografie",
-  "Wie heißt die Hauptstadt von Dänemark?",
-  "What is the capital of Denmark?",
-  "Kopenhagen.",
-  "Copenhagen."
- ],
- [
-  "Essen",
-  "Welches Gewürz wird aus der Rinde eines Baumes gewonnen?",
-  "Which spice is made from tree bark?",
-  "Zimt.",
-  "Cinnamon."
- ],
- [
-  "Familienalltag",
-  "Was sollte bei einem Familienquiz als Joker erlaubt sein?",
-  "What should be allowed as a joker in a family quiz?",
-  "Einmal jemanden anrufen oder eine Keks-Pause.",
-  "Calling someone once or taking a cookie break."
- ],
- [
-  "Quatsch",
-  "Was wäre das unpassendste Haustier für einen Haushalt voller Weihnachtsdeko?",
-  "What would be the worst pet in a home full of Christmas decorations?",
-  "Ein neugieriger Ziegenbock.",
-  "A curious goat."
- ],
- [
-  "Rätsel",
-  "Was hat einen Rücken und vier Beine, aber keinen Kopf?",
-  "What has a back and four legs but no head?",
-  "Ein Stuhl.",
-  "A chair."
- ],
- [
-  "Weihnachten",
-  "Wie nennt man die kleinen Figuren, die oft die Weihnachtskrippe bevölkern?",
-  "What are the small figures in a Christmas nativity scene called?",
-  "Krippenfiguren.",
-  "Nativity figures."
- ],
- [
-  "Natur",
-  "Wie nennt man den Niederschlag aus kleinen Eiskristallen?",
-  "What is precipitation made of small ice crystals called?",
-  "Schnee.",
-  "Snow."
- ],
- [
-  "Quatsch",
-  "Wenn Tiere eine Weihnachtsfeier veranstalten, wer bewacht wohl das Buffet?",
-  "If animals held a Christmas party, who would guard the buffet?",
-  "Ein Hund – zumindest bis es etwas zu essen gibt.",
-  "A dog – at least until there is food."
- ],
- [
-  "Essen",
-  "Welches Lebensmittel wird aus Milch hergestellt und kann gereift werden?",
-  "Which food is made from milk and can be aged?",
-  "Käse.",
-  "Cheese."
- ],
- [
-  "Geografie",
-  "Wie heißt die Hauptstadt von Belgien?",
-  "What is the capital of Belgium?",
-  "Brüssel.",
-  "Brussels."
- ],
- [
-  "Tiere",
-  "Welches Meerestier hat acht Arme?",
-  "Which sea creature has eight arms?",
-  "Krake oder Oktopus.",
-  "Octopus."
- ],
- [
-  "Alltag",
-  "Wie viele Stunden hat ein Tag?",
-  "How many hours are in a day?",
-  "24.",
-  "24."
- ],
- [
-  "Quatsch",
-  "Wenn dein Haustier eine Steuererklärung machen müsste, welche Ausgabe würde es absetzen?",
-  "If your pet had to file taxes, what expense would it claim?",
-  "Leckerlis als berufliche Fortbildung.",
-  "Treats as professional development."
- ],
- [
-  "Rätsel",
-  "Was hat Blätter, aber keine Äste?",
-  "What has pages but no branches?",
-  "Ein Buch.",
-  "A book."
- ],
- [
-  "Weihnachtschaos",
-  "Was ist die wichtigste Regel beim Schmücken des Weihnachtsbaums?",
-  "What's the most important rule when decorating the Christmas tree?",
-  "Die Spitze muss gerade sein – zumindest fürs Foto.",
-  "The top must be straight – at least for the photo."
- ],
- [
-  "Wissenschaft",
-  "Welcher Stern steht im Zentrum unseres Sonnensystems?",
-  "Which star is at the centre of our solar system?",
-  "Die Sonne.",
-  "The Sun."
- ],
- [
-  "Sport",
-  "Welche Farbe hat die Karte, mit der ein Fußballspieler vom Platz gestellt wird?",
-  "What colour card sends a football player off the pitch?",
-  "Rot.",
-  "Red."
- ],
- [
-  "Quatsch",
-  "Wenn dein Sofa sprechen könnte, welches Familiengeheimnis würde es verraten?",
-  "If your sofa could talk, what family secret would it reveal?",
-  "Freie Antwort – möglichst harmlos und lustig!",
-  "Open answer – keep it harmless and funny!"
- ]
+const Q_DE=[
+  [
+    "Natur",
+    "Welches Tier ist das größte Säugetier der Erde?",
+    "Der Blauwal"
+  ],
+  [
+    "Natur",
+    "Welche Farbe entsteht, wenn man Blau und Gelb mischt?",
+    "Grün"
+  ],
+  [
+    "Natur",
+    "Was brauchen Blumen zum Wachsen?",
+    "Wasser, Licht und Erde"
+  ],
+  [
+    "Essen",
+    "Aus welcher Frucht werden Rosinen gemacht?",
+    "Weintrauben"
+  ],
+  [
+    "Essen",
+    "Welches Gewürz wird aus der Rinde eines Baumes gewonnen?",
+    "Zimt"
+  ],
+  [
+    "Geografie",
+    "Wie viele Kontinente gibt es üblicherweise?",
+    "7"
+  ],
+  [
+    "Geografie",
+    "Was ist die Hauptstadt von Japan?",
+    "Tokio"
+  ],
+  [
+    "Wissenschaft",
+    "Welcher Planet ist als Roter Planet bekannt?",
+    "Mars"
+  ],
+  [
+    "Wissenschaft",
+    "Bei wie viel Grad Celsius gefriert Wasser ungefähr?",
+    "0 °C"
+  ],
+  [
+    "Wissenschaft",
+    "Wie viele Farben hat ein klassischer Regenbogen?",
+    "7"
+  ],
+  [
+    "Tiere",
+    "Wie nennt man ein junges Schaf?",
+    "Lamm"
+  ],
+  [
+    "Tiere",
+    "Welches Tier sagt „Miau“?",
+    "Katze"
+  ],
+  [
+    "Alltag",
+    "Wie viele Minuten hat eine Stunde?",
+    "60"
+  ],
+  [
+    "Alltag",
+    "Welcher Monat kommt direkt nach September?",
+    "Oktober"
+  ],
+  [
+    "Alltag",
+    "Wie viele Monate haben 31 Tage?",
+    "7"
+  ],
+  [
+    "Körper",
+    "Welches Organ pumpt Blut durch den Körper?",
+    "Das Herz"
+  ],
+  [
+    "Körper",
+    "Wie viele Sinne werden traditionell beim Menschen genannt?",
+    "5"
+  ],
+  [
+    "Körper",
+    "Welche Körperteile benutzt man zum Hören?",
+    "Ohren"
+  ],
+  [
+    "Sport",
+    "Wie viele Ringe hat das olympische Symbol?",
+    "5"
+  ],
+  [
+    "Sport",
+    "Wie viele Spieler hat eine Fußballmannschaft gleichzeitig auf dem Feld?",
+    "11"
+  ],
+  [
+    "Allgemeinwissen",
+    "Wie viele Seiten hat ein Würfel?",
+    "6"
+  ],
+  [
+    "Allgemeinwissen",
+    "Wie viele Stunden hat ein Tag?",
+    "24"
+  ],
+  [
+    "Allgemeinwissen",
+    "Wie viele Farben hat die Flagge Frankreichs?",
+    "3"
+  ],
+  [
+    "Schätzen",
+    "Wie viele Tasten hat ein großes Konzertklavier?",
+    "88"
+  ],
+  [
+    "Schätzen",
+    "Wie viele Felder hat ein Schachbrett?",
+    "64"
+  ],
+  [
+    "Schätzen",
+    "Wie viele Karten hat ein normales Kartenspiel ohne Joker?",
+    "52"
+  ],
+  [
+    "Weihnachten",
+    "Wie viele Tage hat eine normale Woche?",
+    "7"
+  ],
+  [
+    "Alltag und Logik",
+    "Wie viele Zentimeter sind 3 Meter?",
+    "300"
+  ],
+  [
+    "Quatsch",
+    "Was ist schwerer: ein Kilo Federn oder ein Kilo Schokolade?",
+    "Beides wiegt gleich viel."
+  ],
+  [
+    "Rätsel",
+    "Was wird nass, während es trocknet?",
+    "Ein Handtuch."
+  ],
+  [
+    "Quatsch",
+    "Was hat vier Beine, kann aber nicht laufen und steht oft am Esstisch?",
+    "Ein Tisch."
+  ],
+  [
+    "Rätsel",
+    "Was hat einen Hals, aber keinen Kopf?",
+    "Eine Flasche."
+  ],
+  [
+    "Weihnachtschaos",
+    "Der Weihnachtsmann steckt im Schornstein fest. Was sollte er als Erstes tun?",
+    "Rückwärts wieder herausklettern und den Kamin künftig prüfen."
+  ],
+  [
+    "Weihnachtschaos",
+    "Was wäre das unpraktischste Geschenk für jemanden, der ständig zu spät kommt?",
+    "Eine Uhr ohne Zeiger."
+  ],
+  [
+    "Quatsch",
+    "Welches Tier wäre vermutlich der schlechteste Paketbote?",
+    "Ein Faultier – die Pakete kämen irgendwann an."
+  ],
+  [
+    "Familienalltag",
+    "Was verschwindet in Familienhaushalten auf mysteriöse Weise am häufigsten?",
+    "Socken."
+  ],
+  [
+    "Rätsel",
+    "Je mehr man davon wegnimmt, desto größer wird es. Was ist es?",
+    "Ein Loch."
+  ],
+  [
+    "Quatsch",
+    "Wenn Rentiere einen Führerschein hätten: Welche Prüfung wäre besonders schwierig?",
+    "Einparken mit dem Geweih."
+  ],
+  [
+    "Weihnachten",
+    "Wie heißt das Rentier mit der berühmten roten Nase?",
+    "Rudolph."
+  ],
+  [
+    "Rätsel",
+    "Was hat viele Zähne, kann aber nicht beißen?",
+    "Ein Kamm."
+  ],
+  [
+    "Quatsch",
+    "Was sollte man auf keinen Fall in den Toaster stecken, auch wenn es lustig klingt?",
+    "Eine Gabel oder irgendetwas aus Metall."
+  ],
+  [
+    "Familienalltag",
+    "Was ist die typische Antwort auf die Frage „Was möchtest du essen?“",
+    "„Weiß nicht“ – bis jemand etwas anderes vorschlägt."
+  ],
+  [
+    "Rätsel",
+    "Was läuft, hat aber keine Beine?",
+    "Eine Uhr."
+  ],
+  [
+    "Quatsch",
+    "Wenn ein Schneemann Urlaub macht, wohin sollte er besser nicht reisen?",
+    "In die Wüste oder in die Sauna."
+  ],
+  [
+    "Weihnachtschaos",
+    "Was ist die größte Gefahr beim Plätzchenbacken?",
+    "Dass die Hälfte schon vor dem Dekorieren aufgegessen wird."
+  ],
+  [
+    "Rätsel",
+    "Was hat Städte, aber keine Häuser, Wälder, aber keine Bäume und Flüsse, aber kein Wasser?",
+    "Eine Landkarte."
+  ],
+  [
+    "Quatsch",
+    "Welche Superkraft wäre an Weihnachten am nützlichsten?",
+    "Geschenke perfekt einpacken oder den Abwasch verschwinden lassen."
+  ],
+  [
+    "Familienalltag",
+    "Was dauert meistens länger: einen Film auszusuchen oder ihn anzuschauen?",
+    "Den Film auszusuchen."
+  ],
+  [
+    "Rätsel",
+    "Was kann um die ganze Welt reisen und bleibt trotzdem in einer Ecke?",
+    "Eine Briefmarke."
+  ],
+  [
+    "Quatsch",
+    "Warum sollte ein Pinguin keine Schneeballschlacht organisieren?",
+    "Er wäre viel zu gut getarnt und kaum zu finden."
+  ],
+  [
+    "Weihnachten",
+    "Wie viele Türchen hat ein klassischer Adventskalender?",
+    "24."
+  ],
+  [
+    "Rätsel",
+    "Was hat ein Auge, kann aber nicht sehen?",
+    "Eine Nadel."
+  ],
+  [
+    "Quatsch",
+    "Was wäre das schlechteste Haustier für einen Haushalt voller Weihnachtsdekoration?",
+    "Eine neugierige Katze oder ein Ziegenbock."
+  ],
+  [
+    "Familienalltag",
+    "Was ist die heimliche Hauptaufgabe beim Familienfoto?",
+    "Alle gleichzeitig zum Lächeln bringen und die Augen offen halten."
+  ],
+  [
+    "Rätsel",
+    "Was hat Schlüssel, aber keine Schlösser?",
+    "Ein Klavier."
+  ],
+  [
+    "Quatsch",
+    "Wenn der Weihnachtsbaum sprechen könnte, worüber würde er sich beschweren?",
+    "Über Lametta, Kugeln und dass niemand die Nadeln wegräumt."
+  ],
+  [
+    "Schätzen",
+    "Wie viele Minuten dauert es ungefähr, bis ein durchschnittlicher Mensch „nur kurz“ sein Handy checkt und hängen bleibt?",
+    "Eine völlig familienabhängige Schätzung – die lustigste plausible Antwort gewinnt."
+  ],
+  [
+    "Rätsel",
+    "Was hat Hände, kann aber nicht klatschen?",
+    "Eine Uhr."
+  ],
+  [
+    "Quatsch",
+    "Welcher Gegenstand wäre als Krone für einen Schneemann am besten geeignet?",
+    "Ein Kochtopf oder ein Sieb."
+  ],
+  [
+    "Weihnachtschaos",
+    "Was sollte man tun, wenn man beim Wichteln das eigene Geschenk zieht?",
+    "So tun, als wäre es genau das, was man sich gewünscht hat."
+  ],
+  [
+    "Familienalltag",
+    "Was ist schwieriger: eine Fernbedienung zu finden oder sich auf ein Fernsehprogramm zu einigen?",
+    "Sich auf ein Programm zu einigen."
+  ],
+  [
+    "Rätsel",
+    "Was wird größer, wenn man es auf den Kopf stellt?",
+    "Die Zahl 6 wird zur 9."
+  ],
+  [
+    "Quatsch",
+    "Wenn dein Kühlschrank nachts sprechen könnte, was würde er wahrscheinlich sagen?",
+    "„Schon wieder? Du warst vor zehn Minuten hier!“"
+  ],
+  [
+    "Weihnachten",
+    "Wie nennt man das Lied, das viele Menschen an Weihnachten unter dem Baum singen?",
+    "Weihnachtslieder."
+  ],
+  [
+    "Rätsel",
+    "Was hat Blätter, aber keine Äste?",
+    "Ein Buch."
+  ],
+  [
+    "Quatsch",
+    "Welche olympische Disziplin sollte es beim Familienfest geben?",
+    "Geschenkpapier-Weitwurf oder Plätzchen-Stapeln."
+  ],
+  [
+    "Familienalltag",
+    "Was ist die beste Strategie, wenn alle gleichzeitig in der Küche helfen wollen?",
+    "Klare Aufgaben verteilen – und eine Person darf nur probieren."
+  ],
+  [
+    "Rätsel",
+    "Was hat einen Rücken und vier Beine, aber keinen Kopf?",
+    "Ein Stuhl."
+  ],
+  [
+    "Quatsch",
+    "Was wäre ein besonders schlechter Name für ein Rentier?",
+    "„Parkverbot“ oder „Nasenlicht“ – kreative Antworten zählen."
+  ],
+  [
+    "Schätzen",
+    "Wie viele Plätzchen passen wohl auf einen durchschnittlichen Essteller, bevor der Turm umfällt?",
+    "Die nächstliegende Schätzung gewinnt."
+  ],
+  [
+    "Rätsel",
+    "Was kann man fangen, aber nicht werfen?",
+    "Eine Erkältung."
+  ],
+  [
+    "Weihnachtschaos",
+    "Was ist der sicherste Weg, Geschenkpapier ordentlich zu schneiden?",
+    "Mit einer Schere und etwas Geduld – nicht mit den Zähnen."
+  ],
+  [
+    "Quatsch",
+    "Wenn Tiere eine Weihnachtsfeier veranstalten, wer würde wahrscheinlich das Buffet bewachen?",
+    "Ein Hund – zumindest bis es etwas zu essen gibt."
+  ],
+  [
+    "Familienalltag",
+    "Welche drei Worte beenden fast jede Diskussion über das Abendessen?",
+    "„Dann gibt's Nudeln.“"
+  ],
+  [
+    "Rätsel",
+    "Was hat ein Bett, schläft aber nie?",
+    "Ein Flussbett."
+  ],
+  [
+    "Quatsch",
+    "Was sollte ein Elf auf keinen Fall als Nebenjob machen?",
+    "Schornsteinfeger – zu viel Konkurrenz."
+  ],
+  [
+    "Schätzen",
+    "Wie viele Geschenkband-Schleifen kann man in einer Minute basteln?",
+    "Die nächstliegende Schätzung gewinnt."
+  ],
+  [
+    "Weihnachtschaos",
+    "Was ist beim Schmücken des Weihnachtsbaums die wichtigste Regel?",
+    "Die Spitze muss gerade sein – zumindest auf dem Foto."
+  ],
+  [
+    "Quatsch",
+    "Welche Erfindung würde den Familienalltag sofort verbessern?",
+    "Eine selbstaufräumende Küche oder eine Fernbedienung für die Heizung."
+  ],
+  [
+    "Rätsel",
+    "Was hat viele Ringe, aber keinen Finger?",
+    "Ein Baumstamm."
+  ],
+  [
+    "Familienalltag",
+    "Was ist die häufigste Reaktion, wenn jemand sagt „Ich habe eine Überraschung“?",
+    "„Ist es etwas zu essen?“"
+  ],
+  [
+    "Quatsch",
+    "Wenn ein Schneemann einen Beruf hätte, welcher wäre ideal?",
+    "Kühlschranktester oder Eisverkäufer."
+  ],
+  [
+    "Rätsel",
+    "Was kann man hören, aber nicht sehen oder anfassen?",
+    "Ein Geräusch oder Musik."
+  ],
+  [
+    "Weihnachten",
+    "Wie heißt die Zeit vor Weihnachten mit den vier Sonntagen?",
+    "Advent."
+  ],
+  [
+    "Quatsch",
+    "Was wäre das peinlichste Geräusch, das ein Rentier beim Landen machen könnte?",
+    "Ein lautes Quietschen wie bei einer alten Tür."
+  ],
+  [
+    "Familienalltag",
+    "Was sollte man beim gemeinsamen Kochen niemals unterschätzen?",
+    "Wie schnell die Küche danach aussieht wie ein Schlachtfeld."
+  ],
+  [
+    "Rätsel",
+    "Was hat einen Kopf und einen Fuß, aber keinen Körper?",
+    "Ein Bett."
+  ],
+  [
+    "Quatsch",
+    "Was wäre die schlechteste Tarnung für den Weihnachtsmann?",
+    "Ein roter Anzug mit „Weihnachtsmann“ auf dem Rücken."
+  ],
+  [
+    "Quatsch",
+    "Welches Haushaltsgerät wäre der schlechteste Mitbewohner?",
+    "Der Staubsauger – er macht ständig Lärm und kommt ungefragt vorbei."
+  ],
+  [
+    "Familienalltag",
+    "Wer würde am ehesten den eigenen Geburtstag vergessen?",
+    "Die Familie stimmt ab – gute Begründungen zählen!"
+  ],
+  [
+    "Quatsch",
+    "Was würde dein Kühlschrank nachts sagen, wenn er sprechen könnte?",
+    "„Du warst vor zehn Minuten schon hier!“"
+  ],
+  [
+    "Familienalltag",
+    "Was dauert länger: einen Film auszusuchen oder ihn anzuschauen?",
+    "Den Film auszusuchen."
+  ],
+  [
+    "Quatsch",
+    "Welches Tier wäre der schlechteste Paketbote?",
+    "Ein Faultier – die Lieferung kommt irgendwann."
+  ],
+  [
+    "Familienalltag",
+    "Was ist die typische Antwort auf „Was möchtest du essen?“",
+    "„Weiß nicht“ – bis jemand etwas anderes vorschlägt."
+  ],
+  [
+    "Quatsch",
+    "Was wäre das unpraktischste Geschenk für einen Pinguin?",
+    "Ein Strandhandtuch für die Wüste."
+  ],
+  [
+    "Quatsch",
+    "Wenn der Weihnachtsmann eine App hätte, was müsste sie können?",
+    "Wunschzettel sortieren und Routen planen."
+  ],
+  [
+    "Rätsel",
+    "Was hat Städte, aber keine Häuser, Wälder, aber keine Bäume?",
+    "Eine Landkarte."
+  ],
+  [
+    "Familienalltag",
+    "Was ist das sicherste Zeichen, dass Besuch gleich kommt?",
+    "Plötzlich räumen alle gleichzeitig auf."
+  ],
+  [
+    "Quatsch",
+    "Welches Gemüse wäre der beste Geheimagent?",
+    "Eine Erbse – sie kann sich gut verstecken."
+  ],
+  [
+    "Weihnachten",
+    "Wie heißt der Abend vor dem ersten Weihnachtstag?",
+    "Heiligabend."
+  ],
+  [
+    "Quatsch",
+    "Was wäre das peinlichste Geräusch für ein Rentier bei der Landung?",
+    "Ein lautes Quietschen wie bei einer alten Tür."
+  ],
+  [
+    "Familienalltag",
+    "Welche Sache verschwindet in Familienhaushalten besonders oft?",
+    "Socken."
+  ],
+  [
+    "Quatsch",
+    "Was sollte auf keinen Fall auf eine Pizza, wenn du bestimmst?",
+    "Freie Antwort – verteidige deine Pizza-Ehre!"
+  ],
+  [
+    "Weihnachtschaos",
+    "Wie erkennt man improvisiertes Geschenkeeinpacken?",
+    "Sehr viel Klebeband und seltsame Ecken."
+  ],
+  [
+    "Quatsch",
+    "Welche olympische Disziplin passt am besten zu einem gemütlichen Sonntag?",
+    "Schnellliegen oder Deckenweitwurf."
+  ],
+  [
+    "Essen",
+    "Welches Gemüse bringt einen beim Schneiden oft zum Weinen?",
+    "Zwiebel."
+  ],
+  [
+    "Tiere",
+    "Welches Tier kann seine Farbe zur Tarnung ändern?",
+    "Chamäleon."
+  ],
+  [
+    "Geografie",
+    "Wie heißt die Hauptstadt von Spanien?",
+    "Madrid."
+  ],
+  [
+    "Wissenschaft",
+    "Wie nennt man die Wissenschaft von den Pflanzen?",
+    "Botanik."
+  ],
+  [
+    "Sport",
+    "Wie nennt man beim Fußball drei Tore eines Spielers in einem Spiel?",
+    "Hattrick."
+  ],
+  [
+    "Alltag",
+    "Wie nennt man ein Wort, das vorwärts und rückwärts gleich gelesen wird?",
+    "Palindrom."
+  ],
+  [
+    "Natur",
+    "Wie nennt man den Moment, wenn die Sonne morgens erscheint?",
+    "Sonnenaufgang."
+  ],
+  [
+    "Tiere",
+    "Welches Tier ist für sein lautes Quaken bekannt?",
+    "Frosch."
+  ],
+  [
+    "Geografie",
+    "Welcher Fluss fließt durch London?",
+    "Die Themse."
+  ],
+  [
+    "Wissenschaft",
+    "Wie nennt man Tiere, die an Land und im Wasser leben können?",
+    "Amphibien."
+  ],
+  [
+    "Essen",
+    "Welche Frucht wird getrocknet zur Rosine?",
+    "Weintraube."
+  ],
+  [
+    "Allgemeinwissen",
+    "Wie viele Nullen hat eine Million?",
+    "Sechs."
+  ],
+  [
+    "Tiere",
+    "Welches Tier baut Dämme in Flüssen?",
+    "Biber."
+  ],
+  [
+    "Geografie",
+    "Wie heißt die Hauptstadt von Portugal?",
+    "Lissabon."
+  ],
+  [
+    "Natur",
+    "Wie nennt man kleine Eiskristalle auf Pflanzen im Winter?",
+    "Reif."
+  ],
+  [
+    "Wissenschaft",
+    "Wie nennt man die Umwandlung von flüssigem Wasser in Wasserdampf?",
+    "Verdunstung."
+  ],
+  [
+    "Sport",
+    "Wie nennt man es beim Bowling, wenn alle Pins mit dem ersten Wurf fallen?",
+    "Strike."
+  ],
+  [
+    "Quatsch",
+    "Welches Haushaltsgerät wäre der beste DJ auf einer Party?",
+    "Der Mixer – er bringt alles durcheinander."
+  ],
+  [
+    "Rätsel",
+    "Was kann man brechen, ohne es anzufassen?",
+    "Ein Versprechen."
+  ],
+  [
+    "Familienalltag",
+    "Was ist die diplomatischste Antwort auf „Wer hat das letzte Stück genommen?“",
+    "„Es war ein Gemeinschaftsprojekt.“"
+  ],
+  [
+    "Weihnachten",
+    "Welche Pflanze mit roten Blättern wird oft als Weihnachtsstern bezeichnet?",
+    "Poinsettie / Weihnachtsstern."
+  ],
+  [
+    "Rätsel",
+    "Was hat einen Kopf und einen Schwanz, aber keinen Körper?",
+    "Eine Münze."
+  ],
+  [
+    "Tiere",
+    "Welches Tier hat einen langen Rüssel?",
+    "Elefant."
+  ],
+  [
+    "Essen",
+    "Welches italienische Dessert bedeutet ungefähr „zieh mich hoch“?",
+    "Tiramisu."
+  ],
+  [
+    "Geografie",
+    "Wie heißt die Hauptstadt von Schweden?",
+    "Stockholm."
+  ],
+  [
+    "Alltag",
+    "Wie viele Monate hat ein Jahr?",
+    "12."
+  ],
+  [
+    "Natur",
+    "Wie nennt man gefrorene Regentropfen, die als Eiskörner fallen?",
+    "Hagel."
+  ],
+  [
+    "Quatsch",
+    "Was wäre das unpassendste Geräusch für einen Wecker am Weihnachtsmorgen?",
+    "Ein Staubsauger oder eine Sirene."
+  ],
+  [
+    "Familienalltag",
+    "Was sollte bei einem Spieleabend die wichtigste Regel sein?",
+    "Fair bleiben – und niemand wirft das Brett um!"
+  ],
+  [
+    "Rätsel",
+    "Was hat einen Daumen und vier Finger, ist aber nicht lebendig?",
+    "Ein Handschuh."
+  ],
+  [
+    "Weihnachtschaos",
+    "Was macht man, wenn die Plätzchen im Ofen etwas zu dunkel werden?",
+    "Sie heißen jetzt extra-knusprige Spezialedition."
+  ],
+  [
+    "Quatsch",
+    "Welcher Gegenstand sollte eine eigene Talkshow bekommen?",
+    "Die Fernbedienung – sie kennt alle Familiengeheimnisse."
+  ],
+  [
+    "Essen",
+    "Welches Gemüse ist die Hauptzutat von Sauerkraut?",
+    "Weißkohl."
+  ],
+  [
+    "Tiere",
+    "Welches Tier ist für seine Stacheln bekannt und rollt sich bei Gefahr ein?",
+    "Igel."
+  ],
+  [
+    "Geografie",
+    "Wie heißt die Hauptstadt von Finnland?",
+    "Helsinki."
+  ],
+  [
+    "Wissenschaft",
+    "Wie nennt man die Energie, die von der Sonne kommt?",
+    "Solarenergie."
+  ],
+  [
+    "Quatsch",
+    "Was wäre das beste Haustier für einen Zauberer?",
+    "Ein Kaninchen – es kennt schon den Trick mit dem Hut."
+  ],
+  [
+    "Rätsel",
+    "Was hat viele Seiten, aber keine Geschichte?",
+    "Ein Würfel."
+  ],
+  [
+    "Familienalltag",
+    "Was ist das häufigste Missverständnis bei „Ich bin gleich fertig“?",
+    "Dass „gleich“ tatsächlich eine Minute bedeutet."
+  ],
+  [
+    "Weihnachten",
+    "Wie nennt man die Zeit vor Weihnachten mit den vier Sonntagen?",
+    "Advent."
+  ],
+  [
+    "Sport",
+    "Wie nennt man beim Schach den Zug, bei dem der König nicht mehr entkommen kann?",
+    "Schachmatt."
+  ],
+  [
+    "Tiere",
+    "Welches Tier sammelt Honig und lebt in einem Bienenstock?",
+    "Biene."
+  ],
+  [
+    "Geografie",
+    "Wie heißt die Hauptstadt von Österreich?",
+    "Wien."
+  ],
+  [
+    "Natur",
+    "Wie nennt man einen Wald, in dem vor allem Nadelbäume wachsen?",
+    "Nadelwald."
+  ],
+  [
+    "Quatsch",
+    "Wenn du für einen Tag unsichtbar wärst, was wäre dein harmlosester Streich?",
+    "Freie Antwort – die originellste Idee gewinnt."
+  ],
+  [
+    "Rätsel",
+    "Was hat zwei Hände und ein Gesicht, aber keine Arme und Beine?",
+    "Eine Uhr."
+  ],
+  [
+    "Familienalltag",
+    "Was ist die häufigste Reaktion auf „Ich habe eine Überraschung“?",
+    "„Ist es etwas zu essen?“"
+  ],
+  [
+    "Weihnachtschaos",
+    "Wie erkennt man, dass jemand beim Geschenkeeinpacken improvisiert hat?",
+    "Es gibt sehr viel Klebeband und seltsame Ecken."
+  ],
+  [
+    "Essen",
+    "Welches Getränk wird aus gerösteten Bohnen zubereitet?",
+    "Kaffee."
+  ],
+  [
+    "Tiere",
+    "Welches Tier baut ein Netz, um Insekten zu fangen?",
+    "Spinne."
+  ],
+  [
+    "Geografie",
+    "Wie heißt die Hauptstadt von Irland?",
+    "Dublin."
+  ],
+  [
+    "Wissenschaft",
+    "Wie nennt man die Lehre vom Wetter?",
+    "Meteorologie."
+  ],
+  [
+    "Allgemeinwissen",
+    "Wie viele Beine hat ein Insekt?",
+    "Sechs."
+  ],
+  [
+    "Quatsch",
+    "Wenn dein linker Schuh sprechen könnte, worüber würde er sich beschweren?",
+    "Dass er immer mit dem rechten verglichen wird."
+  ],
+  [
+    "Rätsel",
+    "Was hat einen Mund, aber kann nicht sprechen?",
+    "Ein Fluss."
+  ],
+  [
+    "Weihnachten",
+    "Welche Süßigkeit wird oft als Zuckerstange zu Weihnachten verschenkt?",
+    "Zuckerstange."
+  ],
+  [
+    "Familienalltag",
+    "Was ist beim Familienfest am wichtigsten, damit alle Spaß haben?",
+    "Gute Laune, etwas Leckeres und ein bisschen Geduld."
+  ],
+  [
+    "Quatsch",
+    "Was wäre die lustigste Durchsage in einem Supermarkt?",
+    "„Die letzte Schokolade sucht ein neues Zuhause!“"
+  ],
+  [
+    "Rätsel",
+    "Was wird immer kürzer, je länger es brennt?",
+    "Eine Kerze."
+  ],
+  [
+    "Tiere",
+    "Welches Tier ist das größte an Land lebende Säugetier?",
+    "Der Afrikanische Elefant."
+  ],
+  [
+    "Geografie",
+    "Wie heißt die Hauptstadt von Norwegen?",
+    "Oslo."
+  ],
+  [
+    "Natur",
+    "Wie nennt man den Übergang von Winter zu Sommer?",
+    "Frühling."
+  ],
+  [
+    "Wissenschaft",
+    "Wie nennt man die Kraft, die Gegenstände zur Erde zieht?",
+    "Schwerkraft."
+  ],
+  [
+    "Sport",
+    "Wie viele Punkte zählt ein Basketballtreffer innerhalb der Dreierlinie?",
+    "Zwei Punkte."
+  ],
+  [
+    "Quatsch",
+    "Was sollte auf keinen Fall auf einer Pizza landen, wenn du das Rezept bestimmst?",
+    "Freie Antwort – verteidige deine Pizza-Ehre!"
+  ],
+  [
+    "Rätsel",
+    "Was kann man öffnen, aber nicht schließen?",
+    "Ein Ei."
+  ],
+  [
+    "Familienalltag",
+    "Welche Aufgabe wird beim Aufräumen am häufigsten „gleich“ erledigt?",
+    "Die eigenen Sachen wegräumen."
+  ],
+  [
+    "Weihnachtschaos",
+    "Was ist die beste Strategie gegen Geschenkpapier, das sich ständig wieder aufrollt?",
+    "Klebeband bereitlegen und tief durchatmen."
+  ],
+  [
+    "Quatsch",
+    "Welcher Gegenstand sollte eine eigene Talkshow moderieren?",
+    "Die Fernbedienung – sie kennt alle Geheimnisse."
+  ],
+  [
+    "Tiere",
+    "Welches Tier ist für sein Gedächtnis und seinen Rüssel bekannt?",
+    "Elefant."
+  ],
+  [
+    "Essen",
+    "Welche Frucht ist die Hauptzutat von Apfelmus?",
+    "Äpfel."
+  ],
+  [
+    "Geografie",
+    "Auf welchem Kontinent liegt Argentinien?",
+    "Südamerika."
+  ],
+  [
+    "Alltag",
+    "Wie nennt man eine Person, die Bücher schreibt?",
+    "Autor oder Autorin."
+  ],
+  [
+    "Rätsel",
+    "Was hat vier Räder und fliegt?",
+    "Ein Müllwagen – die Müllfliegen!"
+  ],
+  [
+    "Quatsch",
+    "Welche Regel sollte für alle gelten, die den letzten Keks nehmen?",
+    "Sie müssen eine Dankesrede halten."
+  ],
+  [
+    "Weihnachten",
+    "Wie nennt man die Dekoration aus grünen Zweigen, die oft an Türen hängt?",
+    "Ein Türkranz."
+  ],
+  [
+    "Wissenschaft",
+    "Wie nennt man die Wissenschaft von den Sternen und Planeten?",
+    "Astronomie."
+  ],
+  [
+    "Natur",
+    "Wie nennt man gefrorenes Wasser?",
+    "Eis."
+  ],
+  [
+    "Sport",
+    "Wie nennt man das Spielgerät, mit dem man beim Golf den Ball schlägt?",
+    "Golfschläger."
+  ],
+  [
+    "Quatsch",
+    "Wenn du ein neues Geräusch erfinden könntest, wofür wäre es gedacht?",
+    "Freie Antwort – das Geräusch muss vorgemacht werden!"
+  ],
+  [
+    "Rätsel",
+    "Was hat einen Fuß und einen Kopf und liegt oft im Schlafzimmer?",
+    "Ein Bett."
+  ],
+  [
+    "Tiere",
+    "Welches Tier kann besonders gut imitieren und Wörter nachsprechen?",
+    "Papagei."
+  ],
+  [
+    "Geografie",
+    "Wie heißt die Hauptstadt von Dänemark?",
+    "Kopenhagen."
+  ],
+  [
+    "Familienalltag",
+    "Was sollte bei einem Familienquiz als Joker erlaubt sein?",
+    "Einmal jemanden anrufen oder eine Keks-Pause."
+  ],
+  [
+    "Quatsch",
+    "Was wäre das unpassendste Haustier für einen Haushalt voller Weihnachtsdeko?",
+    "Ein neugieriger Ziegenbock."
+  ],
+  [
+    "Weihnachten",
+    "Wie nennt man die kleinen Figuren, die oft die Weihnachtskrippe bevölkern?",
+    "Krippenfiguren."
+  ],
+  [
+    "Natur",
+    "Wie nennt man den Niederschlag aus kleinen Eiskristallen?",
+    "Schnee."
+  ],
+  [
+    "Quatsch",
+    "Wenn Tiere eine Weihnachtsfeier veranstalten, wer bewacht wohl das Buffet?",
+    "Ein Hund – zumindest bis es etwas zu essen gibt."
+  ],
+  [
+    "Essen",
+    "Welches Lebensmittel wird aus Milch hergestellt und kann gereift werden?",
+    "Käse."
+  ],
+  [
+    "Geografie",
+    "Wie heißt die Hauptstadt von Belgien?",
+    "Brüssel."
+  ],
+  [
+    "Tiere",
+    "Welches Meerestier hat acht Arme?",
+    "Krake oder Oktopus."
+  ],
+  [
+    "Quatsch",
+    "Wenn dein Haustier eine Steuererklärung machen müsste, welche Ausgabe würde es absetzen?",
+    "Leckerlis als berufliche Fortbildung."
+  ],
+  [
+    "Weihnachtschaos",
+    "Was ist die wichtigste Regel beim Schmücken des Weihnachtsbaums?",
+    "Die Spitze muss gerade sein – zumindest fürs Foto."
+  ],
+  [
+    "Wissenschaft",
+    "Welcher Stern steht im Zentrum unseres Sonnensystems?",
+    "Die Sonne."
+  ],
+  [
+    "Sport",
+    "Welche Farbe hat die Karte, mit der ein Fußballspieler vom Platz gestellt wird?",
+    "Rot."
+  ],
+  [
+    "Quatsch",
+    "Wenn dein Sofa sprechen könnte, welches Familiengeheimnis würde es verraten?",
+    "Freie Antwort – möglichst harmlos und lustig!"
+  ]
 ];
+const Q_EN=[
+  [
+    "Nature",
+    "What is the largest mammal on Earth?",
+    "The blue whale"
+  ],
+  [
+    "Nature",
+    "What color do you get when you mix blue and yellow?",
+    "Green"
+  ],
+  [
+    "Nature",
+    "What do flowers need to grow?",
+    "Water, light and soil"
+  ],
+  [
+    "Food",
+    "Raisins are made from which fruit?",
+    "Grapes"
+  ],
+  [
+    "Food",
+    "Which spice is made from tree bark?",
+    "Cinnamon"
+  ],
+  [
+    "Geography",
+    "How many continents are commonly recognized?",
+    "7"
+  ],
+  [
+    "Geography",
+    "What is the capital of Japan?",
+    "Tokyo"
+  ],
+  [
+    "Science",
+    "Which planet is known as the Red Planet?",
+    "Mars"
+  ],
+  [
+    "Science",
+    "At about what temperature does water freeze in Celsius?",
+    "0°C"
+  ],
+  [
+    "Science",
+    "How many colors are traditionally named in a rainbow?",
+    "7"
+  ],
+  [
+    "Animals",
+    "What is a young sheep called?",
+    "Lamb"
+  ],
+  [
+    "Animals",
+    "Which animal says “meow”?",
+    "Cat"
+  ],
+  [
+    "Everyday life",
+    "How many minutes are in an hour?",
+    "60"
+  ],
+  [
+    "Everyday life",
+    "Which month comes directly after September?",
+    "October"
+  ],
+  [
+    "Everyday life",
+    "How many months have 31 days?",
+    "7"
+  ],
+  [
+    "The human body",
+    "Which organ pumps blood around the body?",
+    "The heart"
+  ],
+  [
+    "The human body",
+    "How many senses are traditionally listed for humans?",
+    "5"
+  ],
+  [
+    "The human body",
+    "Which body parts do we use to hear?",
+    "Ears"
+  ],
+  [
+    "Sports",
+    "How many rings are on the Olympic symbol?",
+    "5"
+  ],
+  [
+    "Sports",
+    "How many players does one soccer team have on the field?",
+    "11"
+  ],
+  [
+    "General knowledge",
+    "How many faces does a cube have?",
+    "6"
+  ],
+  [
+    "General knowledge",
+    "How many hours are in a day?",
+    "24"
+  ],
+  [
+    "General knowledge",
+    "How many colors are on the flag of France?",
+    "3"
+  ],
+  [
+    "Estimation",
+    "Estimate: How many keys does a full-size concert piano have?",
+    "88"
+  ],
+  [
+    "Estimation",
+    "Estimate: How many squares are on a chessboard?",
+    "64"
+  ],
+  [
+    "Estimation",
+    "Estimate: How many cards are in a standard deck without jokers?",
+    "52"
+  ],
+  [
+    "Christmas",
+    "How many days are in a standard week?",
+    "7"
+  ],
+  [
+    "Everyday life & logic",
+    "How many centimeters are 3 meters?",
+    "300"
+  ],
+  [
+    "Silly questions",
+    "Which is heavier: a kilo of feathers or a kilo of chocolate?",
+    "They weigh the same."
+  ],
+  [
+    "Riddles",
+    "What gets wet while it dries?",
+    "A towel."
+  ],
+  [
+    "Silly questions",
+    "What has four legs but cannot walk and often stands at the dinner table?",
+    "A table."
+  ],
+  [
+    "Riddles",
+    "What has a neck but no head?",
+    "A bottle."
+  ],
+  [
+    "Christmas chaos",
+    "Santa is stuck in the chimney. What should he do first?",
+    "Climb back out and inspect the chimney next time."
+  ],
+  [
+    "Christmas chaos",
+    "What would be the least practical gift for someone who is always late?",
+    "A clock without hands."
+  ],
+  [
+    "Silly questions",
+    "Which animal would probably make the worst delivery driver?",
+    "A sloth – the packages would arrive eventually."
+  ],
+  [
+    "Family life",
+    "What mysteriously disappears most often in family homes?",
+    "Socks."
+  ],
+  [
+    "Riddles",
+    "The more you take away from it, the bigger it gets. What is it?",
+    "A hole."
+  ],
+  [
+    "Silly questions",
+    "If reindeer had driving licences, which test would be especially difficult?",
+    "Parking with antlers."
+  ],
+  [
+    "Christmas",
+    "What is the name of the reindeer with the famous red nose?",
+    "Rudolph."
+  ],
+  [
+    "Riddles",
+    "What has many teeth but cannot bite?",
+    "A comb."
+  ],
+  [
+    "Silly questions",
+    "What should you never put in a toaster, even if it sounds funny?",
+    "A fork or anything made of metal."
+  ],
+  [
+    "Family life",
+    "What is the classic answer to “What do you want to eat?”",
+    "“I don't know” – until someone suggests something else."
+  ],
+  [
+    "Riddles",
+    "What runs but has no legs?",
+    "A clock."
+  ],
+  [
+    "Silly questions",
+    "If a snowman goes on holiday, where should he avoid travelling?",
+    "The desert or a sauna."
+  ],
+  [
+    "Christmas chaos",
+    "What is the biggest danger when baking Christmas cookies?",
+    "Eating half of them before decorating."
+  ],
+  [
+    "Riddles",
+    "What has cities but no houses, forests but no trees, and rivers but no water?",
+    "A map."
+  ],
+  [
+    "Silly questions",
+    "Which superpower would be most useful at Christmas?",
+    "Perfect gift-wrapping or making the dishes disappear."
+  ],
+  [
+    "Family life",
+    "What usually takes longer: choosing a film or watching it?",
+    "Choosing the film."
+  ],
+  [
+    "Riddles",
+    "What can travel around the world while staying in one corner?",
+    "A postage stamp."
+  ],
+  [
+    "Silly questions",
+    "Why should a penguin not organise a snowball fight?",
+    "It would be too well camouflaged to find."
+  ],
+  [
+    "Christmas",
+    "How many doors does a classic Advent calendar have?",
+    "24."
+  ],
+  [
+    "Riddles",
+    "What has one eye but cannot see?",
+    "A needle."
+  ],
+  [
+    "Silly questions",
+    "What would be the worst pet in a home full of Christmas decorations?",
+    "A curious cat or a goat."
+  ],
+  [
+    "Family life",
+    "What is the secret main task when taking a family photo?",
+    "Getting everyone to smile with their eyes open at the same time."
+  ],
+  [
+    "Riddles",
+    "What has keys but no locks?",
+    "A piano."
+  ],
+  [
+    "Silly questions",
+    "If the Christmas tree could talk, what would it complain about?",
+    "Tinsel, baubles and nobody cleaning up the needles."
+  ],
+  [
+    "Estimation",
+    "About how many minutes does a person spend checking their phone “just quickly” before getting distracted?",
+    "A family-dependent estimate – the funniest plausible answer wins."
+  ],
+  [
+    "Riddles",
+    "What has hands but cannot clap?",
+    "A clock."
+  ],
+  [
+    "Silly questions",
+    "Which object would make the best crown for a snowman?",
+    "A cooking pot or a colander."
+  ],
+  [
+    "Christmas chaos",
+    "What should you do if you draw your own gift in Secret Santa?",
+    "Pretend it is exactly what you wished for."
+  ],
+  [
+    "Family life",
+    "What's harder: finding the remote or agreeing on what to watch?",
+    "Agreeing on a programme."
+  ],
+  [
+    "Riddles",
+    "What gets bigger when you turn it upside down?",
+    "The number 6 becomes a 9."
+  ],
+  [
+    "Silly questions",
+    "If your fridge could talk at night, what would it probably say?",
+    "“Again? You were here ten minutes ago!”"
+  ],
+  [
+    "Christmas",
+    "What do many people sing together around the Christmas tree?",
+    "Christmas carols."
+  ],
+  [
+    "Riddles",
+    "What has pages but no branches?",
+    "A book."
+  ],
+  [
+    "Silly questions",
+    "Which Olympic event should exist at a family gathering?",
+    "Gift-wrap throwing or cookie stacking."
+  ],
+  [
+    "Family life",
+    "What's the best strategy when everyone wants to help in the kitchen at once?",
+    "Assign clear jobs – and one person is only allowed to taste."
+  ],
+  [
+    "Riddles",
+    "What has a back and four legs but no head?",
+    "A chair."
+  ],
+  [
+    "Silly questions",
+    "What would be a particularly bad name for a reindeer?",
+    "“No Parking” or “Nose Lamp” – creative answers count."
+  ],
+  [
+    "Estimation",
+    "How many cookies might fit on a dinner plate before the tower falls over?",
+    "The closest estimate wins."
+  ],
+  [
+    "Riddles",
+    "What can you catch but not throw?",
+    "A cold."
+  ],
+  [
+    "Christmas chaos",
+    "What is the safest way to cut wrapping paper neatly?",
+    "With scissors and a little patience – not your teeth."
+  ],
+  [
+    "Silly questions",
+    "If animals held a Christmas party, who would probably guard the buffet?",
+    "A dog – at least until there's food."
+  ],
+  [
+    "Family life",
+    "Which three words end almost every discussion about dinner?",
+    "“Then we're having pasta.”"
+  ],
+  [
+    "Riddles",
+    "What has a bed but never sleeps?",
+    "A riverbed."
+  ],
+  [
+    "Silly questions",
+    "What should an elf definitely not do as a side job?",
+    "Chimney sweep – too much competition."
+  ],
+  [
+    "Estimation",
+    "How many gift-ribbon bows can you make in one minute?",
+    "The closest estimate wins."
+  ],
+  [
+    "Christmas chaos",
+    "What's the most important rule when decorating the Christmas tree?",
+    "The top must be straight – at least in the photo."
+  ],
+  [
+    "Silly questions",
+    "Which invention would instantly improve family life?",
+    "A self-cleaning kitchen or a remote control for the heating."
+  ],
+  [
+    "Riddles",
+    "What has many rings but no fingers?",
+    "A tree trunk."
+  ],
+  [
+    "Family life",
+    "What's the most common reaction when someone says “I have a surprise”?",
+    "“Is it something to eat?”"
+  ],
+  [
+    "Silly questions",
+    "If a snowman had a job, what would be ideal?",
+    "Fridge tester or ice-cream seller."
+  ],
+  [
+    "Riddles",
+    "What can you hear but cannot see or touch?",
+    "A sound or music."
+  ],
+  [
+    "Christmas",
+    "What is the season before Christmas with four Sundays called?",
+    "Advent."
+  ],
+  [
+    "Silly questions",
+    "What would be the most embarrassing sound for a reindeer to make when landing?",
+    "A loud squeak like an old door."
+  ],
+  [
+    "Family life",
+    "What should you never underestimate when cooking together?",
+    "How quickly the kitchen looks like a battlefield."
+  ],
+  [
+    "Riddles",
+    "What has a head and a foot but no body?",
+    "A bed."
+  ],
+  [
+    "Silly questions",
+    "What would be the worst disguise for Santa?",
+    "A red suit with “Santa” written on the back."
+  ],
+  [
+    "Silly questions",
+    "Which household appliance would make the worst housemate?",
+    "The vacuum cleaner – always noisy and dropping in uninvited."
+  ],
+  [
+    "Family life",
+    "Who is most likely to forget their own birthday?",
+    "The family votes – good reasons count!"
+  ],
+  [
+    "Silly questions",
+    "What would your fridge say at night if it could talk?",
+    "“You were here ten minutes ago!”"
+  ],
+  [
+    "Family life",
+    "What takes longer: choosing a film or watching it?",
+    "Choosing the film."
+  ],
+  [
+    "Silly questions",
+    "Which animal would make the worst delivery driver?",
+    "A sloth – the delivery arrives eventually."
+  ],
+  [
+    "Silly questions",
+    "What would be the least practical gift for a penguin?",
+    "A beach towel for the desert."
+  ],
+  [
+    "Silly questions",
+    "If Santa had an app, what would it need to do?",
+    "Sort wish lists and plan routes."
+  ],
+  [
+    "Riddles",
+    "What has cities but no houses and forests but no trees?",
+    "A map."
+  ],
+  [
+    "Family life",
+    "What's the surest sign that guests are about to arrive?",
+    "Everyone suddenly starts tidying up."
+  ],
+  [
+    "Silly questions",
+    "Which vegetable would make the best secret agent?",
+    "A pea – it is good at hiding."
+  ],
+  [
+    "Christmas",
+    "What is the evening before Christmas Day called?",
+    "Christmas Eve."
+  ],
+  [
+    "Silly questions",
+    "What would be the most embarrassing sound for a reindeer landing?",
+    "A loud squeak like an old door."
+  ],
+  [
+    "Family life",
+    "What disappears especially often in family homes?",
+    "Socks."
+  ],
+  [
+    "Silly questions",
+    "What should never go on a pizza if you make the rules?",
+    "Open answer – defend your pizza honour!"
+  ],
+  [
+    "Christmas chaos",
+    "How can you spot improvised gift wrapping?",
+    "Lots of tape and strange corners."
+  ],
+  [
+    "Silly questions",
+    "Which Olympic event best suits a lazy Sunday?",
+    "Speed lounging or blanket throwing."
+  ],
+  [
+    "Food",
+    "Which vegetable often makes people cry when cut?",
+    "Onion."
+  ],
+  [
+    "Animals",
+    "Which animal can change its colour for camouflage?",
+    "Chameleon."
+  ],
+  [
+    "Geography",
+    "What is the capital of Spain?",
+    "Madrid."
+  ],
+  [
+    "Science",
+    "What is the science of plants called?",
+    "Botany."
+  ],
+  [
+    "Sports",
+    "What is it called when a player scores three goals in one football match?",
+    "A hat-trick."
+  ],
+  [
+    "Everyday life",
+    "What do you call a word that reads the same forwards and backwards?",
+    "Palindrome."
+  ],
+  [
+    "Nature",
+    "What is the moment when the sun appears in the morning called?",
+    "Sunrise."
+  ],
+  [
+    "Animals",
+    "Which animal is known for its loud croaking?",
+    "Frog."
+  ],
+  [
+    "Geography",
+    "Which river flows through London?",
+    "The Thames."
+  ],
+  [
+    "Science",
+    "What do we call animals that can live on land and in water?",
+    "Amphibians."
+  ],
+  [
+    "Food",
+    "Which fruit becomes a raisin when dried?",
+    "Grape."
+  ],
+  [
+    "General knowledge",
+    "How many zeros are in one million?",
+    "Six."
+  ],
+  [
+    "Animals",
+    "Which animal builds dams in rivers?",
+    "Beaver."
+  ],
+  [
+    "Geography",
+    "What is the capital of Portugal?",
+    "Lisbon."
+  ],
+  [
+    "Nature",
+    "What are tiny ice crystals on plants in winter called?",
+    "Frost."
+  ],
+  [
+    "Science",
+    "What is the change from liquid water to water vapour called?",
+    "Evaporation."
+  ],
+  [
+    "Sports",
+    "What is it called in bowling when all pins fall with the first throw?",
+    "Strike."
+  ],
+  [
+    "Silly questions",
+    "Which household appliance would make the best DJ at a party?",
+    "The blender – it mixes everything up."
+  ],
+  [
+    "Riddles",
+    "What can you break without touching it?",
+    "A promise."
+  ],
+  [
+    "Family life",
+    "What's the most diplomatic answer to “Who took the last piece?”",
+    "“It was a group effort.”"
+  ],
+  [
+    "Christmas",
+    "Which plant with red leaves is often called the Christmas star?",
+    "Poinsettia."
+  ],
+  [
+    "Riddles",
+    "What has a head and a tail but no body?",
+    "A coin."
+  ],
+  [
+    "Animals",
+    "Which animal has a long trunk?",
+    "Elephant."
+  ],
+  [
+    "Food",
+    "Which Italian dessert roughly means “pick me up”?",
+    "Tiramisu."
+  ],
+  [
+    "Geography",
+    "What is the capital of Sweden?",
+    "Stockholm."
+  ],
+  [
+    "Everyday life",
+    "How many months are there in a year?",
+    "12."
+  ],
+  [
+    "Nature",
+    "What do we call frozen raindrops that fall as ice pellets?",
+    "Hail."
+  ],
+  [
+    "Silly questions",
+    "What would be the most unsuitable alarm sound on Christmas morning?",
+    "A vacuum cleaner or a siren."
+  ],
+  [
+    "Family life",
+    "What should be the most important rule on game night?",
+    "Play fair – and nobody flips the board!"
+  ],
+  [
+    "Riddles",
+    "What has a thumb and four fingers but is not alive?",
+    "A glove."
+  ],
+  [
+    "Christmas chaos",
+    "What do you do when the cookies get a little too dark in the oven?",
+    "They are now the extra-crispy special edition."
+  ],
+  [
+    "Silly questions",
+    "Which object deserves its own talk show?",
+    "The remote control – it knows all the family secrets."
+  ],
+  [
+    "Food",
+    "Which vegetable is the main ingredient in sauerkraut?",
+    "White cabbage."
+  ],
+  [
+    "Animals",
+    "Which animal is known for its spines and curls up when threatened?",
+    "Hedgehog."
+  ],
+  [
+    "Geography",
+    "What is the capital of Finland?",
+    "Helsinki."
+  ],
+  [
+    "Science",
+    "What do we call energy that comes from the sun?",
+    "Solar energy."
+  ],
+  [
+    "Silly questions",
+    "What would be the best pet for a magician?",
+    "A rabbit – it already knows the hat trick."
+  ],
+  [
+    "Riddles",
+    "What has many sides but no story?",
+    "A die."
+  ],
+  [
+    "Family life",
+    "What's the most common misunderstanding in “I'll be ready in a minute”?",
+    "That “in a minute” actually means one minute."
+  ],
+  [
+    "Sports",
+    "What is the chess position called when the king cannot escape?",
+    "Checkmate."
+  ],
+  [
+    "Animals",
+    "Which animal collects honey and lives in a hive?",
+    "Bee."
+  ],
+  [
+    "Geography",
+    "What is the capital of Austria?",
+    "Vienna."
+  ],
+  [
+    "Nature",
+    "What do we call a forest where mostly coniferous trees grow?",
+    "Coniferous forest."
+  ],
+  [
+    "Silly questions",
+    "If you were invisible for a day, what harmless prank would you play?",
+    "Open answer – the most original idea wins."
+  ],
+  [
+    "Riddles",
+    "What has two hands and a face but no arms or legs?",
+    "A clock."
+  ],
+  [
+    "Family life",
+    "What's the most common reaction to “I have a surprise”?",
+    "“Is it something to eat?”"
+  ],
+  [
+    "Christmas chaos",
+    "How can you tell someone improvised while wrapping presents?",
+    "There is lots of tape and strange corners."
+  ],
+  [
+    "Food",
+    "Which drink is made from roasted beans?",
+    "Coffee."
+  ],
+  [
+    "Animals",
+    "Which animal builds a web to catch insects?",
+    "Spider."
+  ],
+  [
+    "Geography",
+    "What is the capital of Ireland?",
+    "Dublin."
+  ],
+  [
+    "Science",
+    "What is the study of weather called?",
+    "Meteorology."
+  ],
+  [
+    "General knowledge",
+    "How many legs does an insect have?",
+    "Six."
+  ],
+  [
+    "Silly questions",
+    "If your left shoe could talk, what would it complain about?",
+    "That it is always compared with the right shoe."
+  ],
+  [
+    "Riddles",
+    "What has a mouth but cannot speak?",
+    "A river."
+  ],
+  [
+    "Christmas",
+    "What striped peppermint sweet is a popular Christmas treat?",
+    "A candy cane."
+  ],
+  [
+    "Family life",
+    "What's most important at a family gathering so everyone has fun?",
+    "Good humour, tasty food and a little patience."
+  ],
+  [
+    "Silly questions",
+    "What would be the funniest announcement in a supermarket?",
+    "“The last chocolate is looking for a new home!”"
+  ],
+  [
+    "Riddles",
+    "What gets shorter the longer it burns?",
+    "A candle."
+  ],
+  [
+    "Animals",
+    "What is the largest land mammal?",
+    "The African elephant."
+  ],
+  [
+    "Geography",
+    "What is the capital of Norway?",
+    "Oslo."
+  ],
+  [
+    "Nature",
+    "What is the season between winter and summer called?",
+    "Spring."
+  ],
+  [
+    "Science",
+    "What do we call the force that pulls objects towards Earth?",
+    "Gravity."
+  ],
+  [
+    "Sports",
+    "How many points is a basketball shot worth from inside the three-point line?",
+    "Two points."
+  ],
+  [
+    "Riddles",
+    "What can you open but cannot close?",
+    "An egg."
+  ],
+  [
+    "Family life",
+    "Which chore is most often done “in a minute” when tidying up?",
+    "Putting away one's own things."
+  ],
+  [
+    "Christmas chaos",
+    "What's the best strategy against wrapping paper that keeps rolling back up?",
+    "Have tape ready and take a deep breath."
+  ],
+  [
+    "Silly questions",
+    "Which object should host its own talk show?",
+    "The remote control – it knows all the secrets."
+  ],
+  [
+    "Animals",
+    "Which animal is known for its memory and trunk?",
+    "Elephant."
+  ],
+  [
+    "Food",
+    "Which fruit is the main ingredient in apple sauce?",
+    "Apples."
+  ],
+  [
+    "Geography",
+    "On which continent is Argentina?",
+    "South America."
+  ],
+  [
+    "Everyday life",
+    "What do you call a person who writes books?",
+    "Author."
+  ],
+  [
+    "Riddles",
+    "What has four wheels and flies?",
+    "A garbage truck – with garbage flies!"
+  ],
+  [
+    "Silly questions",
+    "What rule should apply to anyone who takes the last cookie?",
+    "They must give an acceptance speech."
+  ],
+  [
+    "Christmas",
+    "What is the decoration made of green branches often hung on doors called?",
+    "A door wreath."
+  ],
+  [
+    "Science",
+    "What is the science of stars and planets called?",
+    "Astronomy."
+  ],
+  [
+    "Nature",
+    "What do we call frozen water?",
+    "Ice."
+  ],
+  [
+    "Sports",
+    "What is the equipment used to hit the ball in golf called?",
+    "Golf club."
+  ],
+  [
+    "Silly questions",
+    "If you could invent a new sound, what would it be for?",
+    "Open answer – you must demonstrate the sound!"
+  ],
+  [
+    "Riddles",
+    "What has a foot and a head and is often found in a bedroom?",
+    "A bed."
+  ],
+  [
+    "Animals",
+    "Which animal is especially good at mimicking and repeating words?",
+    "Parrot."
+  ],
+  [
+    "Geography",
+    "What is the capital of Denmark?",
+    "Copenhagen."
+  ],
+  [
+    "Family life",
+    "What should be allowed as a joker in a family quiz?",
+    "Calling someone once or taking a cookie break."
+  ],
+  [
+    "Christmas",
+    "What are the small figures in a Christmas nativity scene called?",
+    "Nativity figures."
+  ],
+  [
+    "Nature",
+    "What is precipitation made of small ice crystals called?",
+    "Snow."
+  ],
+  [
+    "Silly questions",
+    "If animals held a Christmas party, who would guard the buffet?",
+    "A dog – at least until there is food."
+  ],
+  [
+    "Food",
+    "Which food is made from milk and can be aged?",
+    "Cheese."
+  ],
+  [
+    "Geography",
+    "What is the capital of Belgium?",
+    "Brussels."
+  ],
+  [
+    "Animals",
+    "Which sea creature has eight arms?",
+    "Octopus."
+  ],
+  [
+    "Silly questions",
+    "If your pet had to file taxes, what expense would it claim?",
+    "Treats as professional development."
+  ],
+  [
+    "Science",
+    "Which star is at the centre of our solar system?",
+    "The Sun."
+  ],
+  [
+    "Sports",
+    "What colour card sends a football player off the pitch?",
+    "Red."
+  ],
+  [
+    "Silly questions",
+    "If your sofa could talk, what family secret would it reveal?",
+    "Open answer – keep it harmless and funny!"
+  ]
+];
+let Q=Q_DE;
+
 const $=id=>document.getElementById(id);
 const FIREBASE_CONFIG={apiKey:"AIzaSyB9U8kJVgkCLiXR4jOxRy9IZullZd1mO0M",authDomain:"family-christmas-quiz.firebaseapp.com",databaseURL:"https://family-christmas-quiz-default-rtdb.europe-west1.firebasedatabase.app",projectId:"family-christmas-quiz",storageBucket:"family-christmas-quiz.firebasestorage.app",messagingSenderId:"875422988125",appId:"1:875422988125:web:56f5c043935c538d225ab4"};
 const DISPLAY_MODE=new URLSearchParams(location.search).get("display")==="1";
@@ -1647,7 +2096,7 @@ function renderDisplay(data){
 }
 function publishLive(phase){
  if(DISPLAY_MODE||!liveRef)return;
- liveReady.then(ok=>{if(ok){const q=phase==="game"&&roundQuestions.length?Q[roundQuestions[qIndex]]:null;liveRef.set({phase,teamNames,teamCount,totals,roundPoints,activeA,activeB,matchIndex,matchLabel:teamName(activeA)+" gegen "+teamName(activeB),questionNumber:q?qIndex+1:null,questionCategory:q?q[0]:null,questionText:q?(language==="de"?q[1]:q[2]):null,language,updatedAt:Date.now()}).catch(console.error)}});
+ liveReady.then(ok=>{if(ok){const q=phase==="game"&&roundQuestions.length?Q[roundQuestions[qIndex]]:null;liveRef.set({phase,teamNames,teamCount,totals,roundPoints,activeA,activeB,matchIndex,matchLabel:teamName(activeA)+" gegen "+teamName(activeB),questionNumber:q?qIndex+1:null,questionCategory:q?q[0]:null,questionText:q?q[1]:null,language,updatedAt:Date.now()}).catch(console.error)}});
 }
 document.getElementById("questionPoolCount").textContent=Q.length;
 let musicEnabled=true;
@@ -1680,7 +2129,7 @@ function renderStandings(target){
 }
 function startRound(){
  if(matchIndex>=schedule.length){showStandings();return}
- [activeA,activeB]=schedule[matchIndex];language=$("lang").value;
+ [activeA,activeB]=schedule[matchIndex];language=$("lang").value;Q=language==="de"?Q_DE:Q_EN;$("questionPoolCount").textContent=Q.length;
  roundPoints=[0,0,0,0];roundHistory=[];qIndex=0;
  const available=Q.map((_,i)=>i).filter(i=>!played.includes(i));
  if(available.length<10){alert("Nicht genug neue Fragen im Pool.");return}
@@ -1703,8 +2152,8 @@ function showQuestion(){
  const q=Q[roundQuestions[qIndex]];revealed=false;pointAwarded=false;
  $("questionCounter").textContent="FRAGE "+(qIndex+1)+" / 10";
  $("category").textContent=q[0]==="Schätzen"?(language==="de"?"SCHÄTZFRAGE":"ESTIMATION"):q[0].toUpperCase();
- $("question").textContent=language==="de"?q[1]:q[2];
- $("answer").textContent=(language==="de"?"Antwort: ":"Answer: ")+(language==="de"?q[3]:q[4]);
+ $("question").textContent=q[1];
+ $("answer").textContent=(language==="de"?"Antwort: ":"Answer: ")+q[2];
  $("answer").classList.add("hidden");$("reveal").disabled=false;
  $("gameStatus").textContent=q[0]==="Schätzen"?(language==="de"?"Alle nennen ihre Schätzung. Die nächstliegende Antwort gewinnt.":"Everyone gives an estimate. The closest answer wins."):(language==="de"?"Antwort aufdecken und danach den Punkt vergeben. Bei Quatschfragen zählt die überzeugendste Antwort.":"Reveal the answer, then award the point. For silly questions, the most convincing answer wins.");
  renderMatch();
